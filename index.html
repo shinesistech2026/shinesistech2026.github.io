@@ -1,11 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>샤인시스텍</title>
-</head>
-<body>
-    <h1>일상에 IoT를 더하다</h1>
-    <p>샤인시스텍 홈페이지입니다.</p>
-</body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>샤인시스텍 | 스마트돌봄 IoT 시스템 설계·구축</title>
+<meta name="description" content="장애인 자립생활, 시니어 돌봄, 중간집 일상복귀를 지원하는 맞춤형 IoT 시스템. 현장 조사와 설계부터 시공, 관리자 태블릿, 운영 자료와 돌봄교육까지 상담하세요.">
+<meta property="og:image" content="https://shinesistech2026.github.io/home.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;font:16px/1.6 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.035em;color:#102e35;word-break:keep-all;--green:#006f63;--line:#ceddd9}h1,h2,h3,p,figure{margin:0}a,button{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;cursor:pointer}button{padding:0;border:0;background:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f79a35;outline-offset:4px}.wrap{width:min(86%,1240px);margin:auto}header{position:sticky;top:0;background:white;z-index:10;border-bottom:1px solid #132d3010}header .wrap,nav,.logo,.row,.btn,.bar,.control,.between{display:flex;align-items:center}header .wrap,.between{justify-content:space-between}.logo{gap:9px;font-size:23px;font-weight:850;letter-spacing:-.065em}.logo svg{width:41px;height:44px}header .wrap{height:80px}nav{gap:clamp(20px,3vw,54px);font-weight:650}nav a:hover,footer a:hover{color:#008371}.btn{width:fit-content;justify-content:center;gap:22px;padding:14px 24px;border-radius:100px;background:var(--green);color:white;font-weight:650;line-height:1.4}.btn:hover{background:#00584f}.btn:after,.more:after{content:'↗';font:20px/1 Arial}.top{padding:12px 21px;font-size:15px}#menu{display:none}
+.hero{height:clamp(545px,70svh,780px);position:relative;color:white;background:#2e302d;isolation:isolate;overflow:hidden}.hero img,.hero:after{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}.hero:after{content:'';background:linear-gradient(90deg,#08191cbd,#071c1e66 41%,transparent 76%),linear-gradient(0deg,#08161e60,transparent 32%);z-index:-1}.hero .wrap{height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;padding-bottom:34px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--green);font-size:14px;font-weight:750;letter-spacing:.08em}.eyebrow:before{content:'';height:2px;width:30px;background:currentColor}.hero .eyebrow{color:#aaf5d9}.hero h1{font-size:clamp(46px,4.65vw,76px);line-height:1.19;letter-spacing:-.064em;font-weight:730;margin:21px 0}.hero p{font-size:clamp(17px,1.4vw,21px);color:#f6f8f6;line-height:1.65}.row{gap:12px;flex-wrap:wrap;margin-top:32px}.hero .btn{background:#a3efd6;color:#083c36}.hero .btn:hover{background:white}.hero .line{background:#0001;border:1px solid #ffffffaa;color:white}.line:hover{color:#123}.line:after{content:'↓'}.bar{position:absolute;bottom:32px;width:100%;gap:12px;font:14px Arial;letter-spacing:.04em}.bar button{display:grid;place-items:center;border:1px solid #ffffff85;border-radius:50%;width:40px;height:40px}.bar button:hover{background:#ffffff36}.bar svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.6}.bar b{margin-left:13px}.track{width:94px;background:#fff6;height:2px}.track i{display:block;height:100%;background:white;width:33.33%}.bar small{margin-left:auto;font:13px 'Pretendard Variable',sans-serif;letter-spacing:0;text-shadow:0 1px 5px #000}
+section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-height:1.24;letter-spacing:-.055em;margin:14px 0 20px}h3{font-size:25px;letter-spacing:-.05em;line-height:1.35}p{color:#506368;font-size:17px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}.card img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:16px}.card h3{margin:17px 0 10px}.card p{font-size:16px}.card{display:flex;flex-direction:column}.card button{margin-top:auto;padding-top:22px}.more{display:flex;gap:12px;color:var(--green);font-weight:700;align-items:center}.more:hover{text-decoration:underline}.pale{background:#f2f7f5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.tabs{display:flex;gap:8px;margin:30px 0 16px;flex-wrap:wrap}.tabs button{background:white;border:1px solid var(--line);border-radius:40px;padding:11px 22px;font-weight:650}.tabs [aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}.plan{position:relative}.plan svg{width:100%;display:block}.plan button{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:700;border-radius:30px;padding:7px 13px;background:white;color:#34534f;box-shadow:0 3px 12px #122b2920;white-space:nowrap}.plan button.on{background:#006f63;color:white}.plan button.active{outline:3px solid #e6a24c;outline-offset:3px}.info{margin-top:14px;padding:25px 28px;background:white;border-radius:18px}.info p{font-size:16px;margin-top:9px}.info b{color:var(--green);font-size:14px}.info h3{margin-top:6px}.details summary,summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;font-size:18px}summary:after{content:'+';font:24px Arial}details[open] summary:after{content:'−'}summary::-webkit-details-marker{display:none}details{border-bottom:1px solid var(--line)}details p{padding:0 0 20px;font-size:16px}.hint{font-size:14px;margin-top:14px}.options{display:flex;flex-wrap:wrap;gap:10px 24px;margin:16px 0}label{cursor:pointer}input{accent-color:#006f63;width:17px;height:17px;vertical-align:middle}.dark{background:#0e3539;color:white}.dark p{color:#d2e0df}.dark .eyebrow{color:#97ead0}.tablet{padding:17px;border:3px solid #57666a;box-shadow:0 20px 36px #0003;border-radius:30px;background:#101c21;transform:rotate(-3deg);margin:16px}.screen{border-radius:13px;background:#edf3f1;padding:7%;color:#133836}.screen .between{font-weight:800;font-size:20px}.screen small{font-size:12px}.widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.widgets div{background:white;border-radius:12px;padding:14px;font-size:14px}.widgets b{display:block;color:var(--green);font-size:19px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}.steps div{padding-top:20px;border-top:1px solid var(--line)}.steps b{color:var(--green);font:600 15px Arial}.steps h3{margin:8px 0;font-size:21px}.steps p{font-size:16px}.case{align-items:start}.case .eyebrow{margin-top:14px}.case h3{margin:32px 0 10px;font-size:21px}.case summary span{color:var(--green);margin-right:12px;font:14px Arial}.edu{background:#e0f2ea}.contact{max-width:870px;text-align:center}.contact .row{justify-content:center}.contact textarea{background:#f4f7f6;color:#143638;padding:22px;font:inherit;line-height:1.6;border-radius:15px;border:1px solid #bfd3ce;width:100%;min-height:170px;margin-top:24px;resize:vertical}.secondary{background:white;color:var(--green);border:1px solid var(--green)}.secondary:after{content:none}.secondary:hover{background:#eff8f4}.contact .tabs{justify-content:center}.contact .row{margin-top:18px}footer{background:#102c32;color:white;padding:40px 0}footer p{color:#c7d6d7;font-size:14px;margin-top:10px}footer .between{gap:20px;flex-wrap:wrap}
+@media(max-width:980px){nav{gap:15px;font-size:14px}.wrap{width:91%}.grid{gap:4%}.logo{font-size:20px}.tabs button{padding:10px 14px}}
+@media(max-width:840px){html{scroll-padding-top:65px}header .wrap{height:65px}.logo svg{width:33px}.top{margin-left:auto;font-size:13px;gap:8px;padding:10px 14px}.top:after{font-size:16px}#menu{display:block;width:36px;height:42px;margin-left:10px;font-size:24px}nav{display:none;position:absolute;top:64px;left:0;background:white;width:100%;padding:15px 5% 25px;box-shadow:0 12px 15px #102c321c}nav.open{display:grid;gap:0}nav a{padding:12px;border-top:1px solid #eee;font-size:17px}.grid,.cards{grid-template-columns:1fr;gap:30px}.steps{grid-template-columns:1fr 1fr;gap:22px}.wrap{width:89%}.hero{height:clamp(540px,76svh,700px)}.hero img{object-position:62% center}.hero:after{background:linear-gradient(90deg,#091e21a6,#071c1e30),linear-gradient(0deg,#08161e88,transparent)}.hero h1{font-size:clamp(33px,7.8vw,51px)}.hero p{font-size:16px;max-width:390px}.hero p br{display:none}.hero .btn{padding:13px 18px;gap:12px;font-size:15px}.bar{bottom:24px;gap:8px}.bar b{margin-left:3px}.track{width:50px}.bar small{font-size:11px}section:not(.hero){padding:64px 0}.eyebrow{font-size:12px}.card button{padding-top:12px}.tabs button{font-size:14px}.plan button{font-size:12px;padding:6px 10px}.tablet{margin:6px;padding:10px}.screen{padding:5%}.widgets div{padding:10px}.widgets b{font-size:16px}.screen .between{font-size:17px}.edu .btn{margin-top:5px}p{font-size:16px}.steps p{font-size:15px}.steps h3{font-size:19px}.contact .btn{font-size:15px;padding:13px 17px;gap:8px}}
+@media(max-width:390px){.hero h1{font-size:8.1vw}.hero .btn{padding:12px;gap:8px}.tabs{gap:5px}.tabs button{padding:9px 11px}.steps{grid-template-columns:1fr}.bar small{font-size:10px}.logo{font-size:18px}.logo svg{width:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="home">
+<header><div class="wrap">
+<a class="logo" href="#home" aria-label="샤인시스텍 홈"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 23 22 7l18 16M9 21v16h26V21" stroke="#006f63" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 15q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10" fill="#0f9884"/><circle cx="36" cy="7" r="4" fill="#edaa51"/></svg>샤인시스텍</a>
+<nav id="nav"><a href="#business">사업분야</a><a href="#systems">시스템 구축</a><a href="#tablet">운영 지원</a><a href="#case">구축사례</a><a href="#edu">돌봄교육</a><a href="#about">회사소개</a></nav>
+<a class="btn top" href="#contact">도입 상담</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">☰</button>
+</div></header>
+<main>
+<section class="hero">
+<img id="scene" src="home.webp" alt="창가 블라인드와 벽면 관리 태블릿이 있는 거실 예시" fetchpriority="high">
+<div class="wrap">
+<div aria-live="polite"><div class="eyebrow" id="topic">스마트돌봄 IoT 시스템 구축</div>
+<h1 id="headline">스스로 생활하는 공간을<br>함께 만듭니다.</h1>
+<p id="lead">거주자의 생활 동선과 기관의 운영 방식에 맞춰<br> 스마트돌봄 시스템을 설계하고 시공합니다.</p></div>
+<div class="row"><a class="btn" href="#systems">우리 공간에 맞는 구성</a><a class="btn line" href="#business">사업분야 보기</a></div>
+<div class="bar"><button id="prev" aria-label="이전 공간"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button id="next" aria-label="다음 공간"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><b id="count">01</b><div class="track"><i id="tail"></i></div>03<small id="caption">공간 예시 · 거실</small></div>
+</div></section>
+<section id="business"><div class="wrap"><div class="eyebrow">사업분야</div><h2>어떤 공간을 준비하고 계신가요?</h2>
+<p>거주자가 직접 하고 싶은 일과 도움이 필요한 순간에 따라 세 가지 돌봄 구성을 제안합니다.</p>
+<div class="cards">
+<article class="card"><img src="day.webp" alt="휠체어에서 리모컨으로 블라인드를 조작하는 예시"><h3>장애돌봄</h3><p>자립생활주택과 체험홈에서 손이 닿는 곳에 스위치를 둡니다. 침대나 휠체어에서도 현관 잠금을 해제하고 햇빛을 조절할 수 있습니다.</p><button class="more" data-kind="0">자립생활 지원 구성</button></article>
+<article class="card"><img src="night.webp" alt="침대부터 욕실까지 은은하게 빛나는 야간 이동 경로 예시"><h3>시니어돌봄</h3><p>고령자 가정과 재가돌봄 주택의 야간 이동 경로를 밝힙니다. 욕실에 평소보다 오래 머물면 지정한 사람에게 확인을 요청하도록 설정합니다.</p><button class="more" data-kind="1">일상생활 지원 구성</button></article>
+<article class="card"><img src="home.webp" alt="중간집의 스마트 거실 구성 예시"><h3>중간집돌봄</h3><p>퇴원·퇴소 후 집으로 돌아가기 전, 조명과 블라인드를 직접 조작하며 일상을 연습합니다. 입주자가 바뀔 때는 스위치 위치와 접근 권한을 점검합니다.</p><button class="more" data-kind="2">일상복귀 지원 구성</button></article>
+</div></div></section>
+<section id="systems" class="pale"><div class="wrap"><div class="eyebrow">시스템 구축</div><h2>한눈에 보는 우리 공간의 IoT</h2><p>사업을 선택하고 평면도의 버튼을 눌러 보세요. 공간별 기능과 설치 조건을 확인할 수 있습니다.</p>
+<div class="tabs" id="types" role="group" aria-label="사업별 기본 구성"></div>
+<div class="grid"><div><div class="plan" id="plan">
+<svg viewBox="0 0 520 390" aria-hidden="true">
+<rect x="10" y="10" width="500" height="370" rx="2" fill="#efe7da" stroke="#3a5858" stroke-width="7"/>
+<path fill="#d5e6e6" d="M14 258h169v118H14z"/><path d="M13 254h124m46 0h27v-37m0-55V12M187 254v124m108 0V256h35m53 0h127" stroke="#3a5858" stroke-width="6" fill="none"/>
+<g fill="#fcfaf5" stroke="#bcb9ad" stroke-width="2"><rect x="35" y="34" width="137" height="148" rx="6"/><rect x="42" y="42" width="54" height="29" rx="6"/><rect x="106" y="42" width="55" height="29" rx="6"/><path fill="#cbdcd2" d="M35 84h137v98H35z"/><path d="M248 38h32v119h-32z"/><rect x="316" y="75" width="72" height="64" rx="22"/><path d="M399 38h83v145h-50v-95h-33z"/><path d="M315 352h155v-82h24v97H315z"/><circle cx="47" cy="288" r="17"/><rect x="30" y="329" width="85" height="33" rx="13"/></g>
+<path d="M39 10h132m137 0h150M211 380h60" stroke="#86bfae" stroke-width="8"/><path d="M212 378v-58a58 58 0 0 1 58 58" fill="none" stroke="#849490" stroke-width="2"/>
+</svg></div><p class="hint">초록색은 구성에 포함된 시스템입니다. 평면도는 설명용 예시입니다.</p></div>
+<div><h3 id="config"></h3><p id="defaults"></p><div id="options" class="options"></div><div class="info" aria-live="polite" id="detail"></div><p class="hint">공통 제공 · 관리자 태블릿과 허브·네트워크 구성<br>센서 알림은 상황 확인을 돕는 보조 수단이며 응급 신고나 구조를 대신하지 않습니다.</p>
+<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a></div></div></div>
+</div></section>
+<section id="tablet" class="dark"><div class="wrap grid"><div><div class="eyebrow">세 사업 공통 제공</div><h2>관리자 태블릿으로<br>공간을 한눈에</h2><p>장애돌봄, 시니어돌봄, 중간집돌봄 모두 관리자용 태블릿을 제공합니다. 현장에 설치한 기기와 담당자의 역할에 맞춰 확인할 정보와 제어 범위를 협의합니다.</p><p class="hint">화면은 이해를 돕기 위한 예시입니다. 실제 기능은 설치 기기와 연동 조건에 따라 달라집니다.</p></div>
+<div class="tablet" aria-label="관리자 태블릿 화면 예시"><div class="screen"><div class="between">공간 관리 <small>관리자 화면 예시</small></div><div class="widgets"><div>현관 도어락<b>잠김</b></div><div>거실 조명<b>켜짐</b></div><div>침실 블라인드<b>열림</b></div><div>욕실 환기<b>자동</b></div></div></div></div></div></section>
+<section id="about"><div class="wrap"><div class="eyebrow">샤인시스텍 소개</div><h2>공간 설계부터 운영 인계까지</h2>
+<p>샤인시스텍은 복지기관, 지자체, 건축·인테리어 협력사와 함께 거주자가 직접 사용할 스마트돌봄 공간을 구축합니다.</p>
+<div class="steps">
+<div><b>01</b><h3>사업 상담</h3><p>기관의 사업 목적, 공간 수, 예산과 일정을 확인합니다.</p></div>
+<div><b>02</b><h3>현장 조사</h3><p>거주자의 이동 경로와 손이 닿는 범위, 전기·통신 환경을 살핍니다.</p></div>
+<div><b>03</b><h3>맞춤 설계</h3><p>도면에 설치 위치를 표시하고 협력사와 전원 위치와 시공 순서를 조율합니다.</p></div>
+<div><b>04</b><h3>설치·연동</h3><p>기기와 공통 허브를 연결하고 공간별 작동 조건과 알림 대상을 설정합니다.</p></div>
+<div><b>05</b><h3>시운전</h3><p>실제 사용 동작을 따라 조작이 편한지, 알림이 잘 전달되는지 확인합니다.</p></div>
+<div><b>06</b><h3>운영 인계</h3><p>담당자에게 태블릿과 시스템 사용법을 안내하고 현장별 자료를 전달합니다.</p></div></div>
+</div></section>
+<section id="case" class="pale"><div class="wrap grid case"><div><div class="eyebrow">구축사례 · 부천 다래주택 중간집</div><h2>입주자가 바뀌어도<br>이어지는 돌봄</h2><p>중간집에서는 새 입주자가 공간에 익숙해지고, 담당자가 바뀌어도 필요한 정보를 찾을 수 있어야 합니다. 부천 다래주택에는 시공 후 공간 안내와 인수인계를 위한 자료를 제공했습니다.</p>
+<h3>시공 후 제공자료 6종</h3><p>입주자용과 관리자용 매뉴얼은 따로 제작했습니다. 현장별 자료 구성과 제공 범위는 상담 시 협의합니다.</p></div>
+<div>
+<details open><summary><span>01</span>공간설계도서</summary><p>공간별 기기 배치와 설치 위치를 도면에서 확인합니다.</p></details>
+<details><summary><span>02</span>입주자·관리자 퀵가이드</summary><p>처음 사용하는 사람도 자주 쓰는 기능과 조작 순서를 빠르게 찾을 수 있습니다.</p></details>
+<details><summary><span>03</span>기기·수납 방수라벨</summary><p>기기와 수납 위치를 표시해 필요한 물품을 찾고 제자리에 보관하도록 돕습니다.</p></details>
+<details><summary><span>04</span>공간 사인물·동선 안내</summary><p>입주자가 생활 공간과 이동 경로를 파악하도록 안내합니다.</p></details>
+<details><summary><span>05</span>물품배치대장·인수인계확인서</summary><p>공간에 배치한 물품을 확인하고 담당자 간 인수인계 내용을 기록합니다.</p></details>
+<details><summary><span>06</span>스마트홈 사용·운영 매뉴얼</summary><p>입주자용은 생활 속 조작 방법을, 관리자용은 시스템 운영과 점검 방법을 설명합니다.</p></details>
+</div></div></section>
+<section id="edu" class="edu"><div class="wrap grid"><div><div class="eyebrow">돌봄교육 · 별도 문의</div><h2>현장에서 배우는 스마트돌봄</h2><p>복지기관, 돌봄 종사자, 공간 운영 담당자를 위한 교육을 별도로 문의하실 수 있습니다.</p></div><div><h3>기관 맞춤형 교육 상담</h3><p style="margin-top:12px">스마트홈 기기 실습, 생활 장면별 활용법, 관리자 태블릿 운영 등 원하는 주제를 알려주세요. 교육 내용과 일정, 장소, 비용은 별도 협의합니다.</p><div class="row"><a class="btn" href="#contact" data-inquiry="1">돌봄교육 문의하기</a></div></div></div></section>
+<section id="contact"><div class="wrap contact"><h2>어떤 사업을 계획하고 계신가요?</h2><p>문의 내용을 작성해 복사한 뒤 샤인시스텍 인스타그램 메시지로 보내주세요.</p>
+<div class="tabs" id="inquiries" role="group" aria-label="문의 유형"></div>
+<textarea id="message" aria-label="수정할 수 있는 문의 문구" spellcheck="false"></textarea><p class="hint">작성한 내용은 자동 전송되지 않습니다. 입주자의 개인정보는 입력하지 마세요.</p>
+<div class="row"><button id="copy" class="btn secondary">문의 내용 복사</button><a class="btn" href="https://www.instagram.com/sotolab.iot/" target="_blank" rel="noopener">인스타그램 열기</a></div><p role="status" id="feedback"></p></div></section></main>
+<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong><p>스마트돌봄 IoT 시스템 설계·구축　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><a href="#home">맨 위로 ↑</a></div></footer>
+<script>
+const $=id=>document.getElementById(id)
+const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
+['day','리모컨으로 블라인드를 조작하는 거주자','장애돌봄 · 자립생활 지원','손이 닿는 자리에서<br>햇빛을 조절합니다.','침대와 휠체어에서 편하게 쓸 수 있도록<br> 스위치 위치와 조작 방식을 맞춥니다.','블라인드'],
+['night','침실에서 욕실로 이어지는 은은한 조명','시니어돌봄 · 야간 이동 지원','한밤중에도 발걸음에<br>맞춰 길을 밝힙니다.','침대에서 욕실까지 이동하는 속도에 맞춰<br> 불이 켜지는 밝기와 시간을 조정합니다.','야간조명']]
+let current=0
+function slide(n){
+ current=(current+n+3)%3
+ const [img,alt,topic,title,desc,caption]=slides[current]
+ $('scene').src=img+'.webp';$('scene').alt=alt;$('topic').textContent=topic;$('headline').innerHTML=title;$('lead').innerHTML=desc;$('caption').textContent='공간 예시 · '+caption;$('count').textContent='0'+(current+1);$('tail').style.width=(current+1)*100/3+'%'
+}
+$('next').onclick=()=>slide(1);$('prev').onclick=()=>slide(-1)
+function menu(open){$('nav').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);$('menu').setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');$('menu').textContent=open?'×':'☰'}
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
+document.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+const modules=[
+['도어락',46,87,'방문자를 확인한 뒤 무선 버튼으로 현관 잠금을 해제합니다.','문을 밀거나 당기기 어렵다면 자동문 연동 가능 여부를 별도로 확인합니다.'],
+['블라인드',20,25,'기상 시간에 맞춰 열거나 리모컨으로 원하는 높이에서 멈춥니다.','창 크기와 모터 전원, 침대와 휠체어에서 리모컨에 손이 닿는지 확인합니다.'],
+['야간조명',39,54,'밤에 움직임을 감지하면 침실과 복도 조명이 낮은 밝기로 켜집니다.','천천히 걸을 때도 중간에 꺼지지 않도록 점등 시간을 조정합니다.'],
+['거실',70,31,'비상버튼으로 지정한 사람에게 도움을 요청합니다. 낙상 감지와 카메라 연동은 현장에서 시험합니다.','카메라 사용 시 촬영 동의, 열람 권한과 확인 후 종료 절차를 정합니다.'],
+['주방',76,80,'연기가 감지되면 소리와 빛으로 알리고 냉장고 문이 오래 열려 있으면 확인을 요청합니다.','불빛이 잘 보이는 위치를 찾습니다. 냉장고 문 열림 기록만으로 식사 여부를 판단할 수 없습니다.'],
+['욕실',18,80,'입실 시 조명과 습도에 따른 환기를 자동화하고, 비상버튼으로 도움을 요청합니다.','앉은 자세에서 버튼이 닿는지, 기기의 방수 등급과 환풍기 제어 방식이 적합한지 확인합니다.']]
+const names=['장애돌봄','시니어돌봄','중간집돌봄'],base=[[0,1,2,5],[2,3,4,5],[0,1,2,3,4,5]]
+let kind=0,selected,focusItem=0,inquiry=0,drafts=['','',''],edited=[false,false,false]
+function tabs(id,labels,fn){labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(i);$(id).append(b)})}
+function press(id,i){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const points=modules.map(([name,x,y],i)=>{const b=document.createElement('button');b.textContent=name;b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>{focusItem=i;draw()};$('plan').append(b);return b})
+function draw(){
+ points.forEach((b,i)=>{b.classList.toggle('on',selected.has(i));b.classList.toggle('active',focusItem===i);b.setAttribute('aria-pressed',focusItem===i)})
+ const [name,,,how,why]=modules[focusItem]
+ $('config').textContent=names[kind]+' · '+selected.size+'개 시스템'
+ $('detail').innerHTML='<b>'+(base[kind].includes(focusItem)?'기본 구성':selected.has(focusItem)?'추가 선택됨':'선택 가능')+'</b><h3>'+name+' 시스템</h3><p>'+how+'</p><p><b>설치 전 확인</b> '+why+'</p>'
+ if(inquiry===0)compose(0)
+}
+function choose(i){
+ kind=i;press('types',i);selected=new Set(base[i]);focusItem=base[i][0]
+ $('defaults').textContent='기본 구성 · '+base[i].map(j=>modules[j][0]).join(', ')
+ $('options').textContent=i===2?'여섯 가지 시스템을 모두 포함합니다.':'추가 선택'
+ modules.forEach(([name],j)=>{if(selected.has(j))return;const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.onchange=()=>{c.checked?selected.add(j):selected.delete(j);focusItem=j;draw()};l.append(c,' '+name);$('options').append(l)})
+ draw()
+}
+function compose(i){
+ inquiry=i;press('inquiries',i)
+ const scope=names[kind]+' / '+[...selected].map(j=>modules[j][0]).join(', ')
+ const questions=['[시스템 구축 문의] '+scope+'\n기관·업체명: \n지역 및 공간 수: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[돌봄교육 별도 문의]\n기관명: \n교육 대상과 인원: \n희망 주제: \n일정 및 장소: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
+ $('message').value=edited[i]?drafts[i]:questions[i];$('feedback').textContent=edited[i]&&i===0?'기존에 작성한 문구를 유지했습니다. 선택한 구성을 확인해 주세요.':''
+}
+$('message').oninput=()=>{drafts[inquiry]=$('message').value;edited[inquiry]=!!drafts[inquiry].trim();$('feedback').textContent=''}
+tabs('types',names,choose);tabs('inquiries',['시스템 구축','돌봄교육','사업 협력'],compose);choose(0)
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{choose(+b.dataset.kind);location.hash='systems';$('systems').scrollIntoView()})
+document.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>compose(+b.dataset.inquiry))
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('feedback').textContent='복사했습니다. 인스타그램에서 @sotolab.iot에 메시지를 보내주세요.'}catch{$('message').select();$('feedback').textContent='선택된 내용을 복사해 주세요.'}}
+</script></body></html>
