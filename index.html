@@ -161,11 +161,30 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
  .metrics{font-size:12px}.metrics b{font-size:1.22em}
  .console-head strong{font-size:14px}
 }
+#edu .course{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+#edu h2{font-size:clamp(29px,3.2vw,48px);margin:18px 0}
+#edu .students{color:#075e54;font-weight:700;margin-bottom:16px}
+#edu .course-steps{margin:0;padding:0;list-style:none}
+#edu .course-steps li{position:relative;padding:20px 0 20px 46px;border-top:1px solid #b1d4c9}
+#edu .course-steps li:first-child{border-top:2px solid var(--green)}
+#edu .course-steps span{position:absolute;left:0;top:20px;color:var(--green);font-weight:750;font-size:18px}
+#edu h3{font-size:21px;line-height:1.4;margin-bottom:6px}
+#edu .course-steps p{font-size:16px}
+#edu .kit{margin-top:30px;padding:26px 32px;border-radius:18px;background:#fff;display:flex;justify-content:space-between;gap:22px;align-items:center}
+#edu .kit .btn{flex:none}
+#edu .kit strong{display:block;color:var(--green);font-size:21px;margin-bottom:4px}
+@media(max-width:840px){
+ #edu .course{grid-template-columns:1fr;gap:26px}
+ #edu .kit{margin-top:12px;padding:22px;flex-direction:column;align-items:flex-start}
+ #edu .kit strong{font-size:19px}
+ #edu .course-steps li{padding-left:36px}
+ #edu .eyebrow{letter-spacing:0}
+}
 </style></head>
 <body id="home">
 <header><div class="wrap">
 <a class="logo" href="#home" aria-label="샤인시스텍 홈"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 23 22 7l18 16M9 21v16h26V21" stroke="#006f63" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 15q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10" fill="#0f9884"/><circle cx="36" cy="7" r="4" fill="#edaa51"/></svg>샤인시스텍</a>
-<nav id="nav"><a href="#business">사업분야</a><a href="#systems">시스템 구축</a><a href="#tablet">운영 지원</a><a href="#history">구축연혁</a><a href="#edu">돌봄교육</a><a href="#about">회사소개</a></nav>
+<nav id="nav"><a href="#business">사업분야</a><a href="#systems">시스템 구축</a><a href="#tablet">운영 지원</a><a href="#history">구축연혁</a><a href="#edu">대학 교육</a><a href="#about">회사소개</a></nav>
 <a class="btn top" href="#contact">도입 상담</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">☰</button>
 </div></header>
 <main>
@@ -284,7 +303,23 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 <ol><li><time datetime="2025-08">8월</time>
 <h3>강원특별자치도장애인종합복지관 주거환경개선사업</h3></li></ol>
 </div></section>
-<section id="edu" class="edu"><div class="wrap grid"><div><div class="eyebrow">돌봄교육 · 별도 문의</div><h2>현장에서 배우는 스마트돌봄</h2><p>복지기관, 돌봄 종사자, 공간 운영 담당자를 위한 교육을 별도로 문의하실 수 있습니다.</p></div><div><h3>기관 맞춤형 교육 상담</h3><p style="margin-top:12px">스마트홈 기기 실습, 생활 장면별 활용법, 관리자 태블릿 운영 등 원하는 주제를 알려주세요. 교육 내용과 일정, 장소, 비용은 별도 협의합니다.</p><div class="row"><a class="btn" href="#contact" data-inquiry="1">돌봄교육 문의하기</a></div></div></div></section>
+<section id="edu" class="edu" aria-labelledby="course-title"><div class="wrap">
+<div class="course">
+<div><div class="eyebrow">대학 전공 교육 · 피지컬 AI</div>
+<h2 id="course-title">생활에 반응하는 집을<br>직접 설계합니다</h2>
+<p class="students">실내디자인학과 · 건축디자인학과 · 주거환경학과 등 관련 전공 학생 대상</p>
+<p>한밤중에 침대에서 일어나면 욕실까지 가는 길이 밝혀지는 집을 어떻게 설계할까요?</p>
+<p style="margin-top:14px">학생들은 디지털 전환(DX)과 AI 전환(AX)을 결합해 거주자의 생활 패턴을 살피고, 일상의 불편을 줄이는 공간을 설계합니다. 설계한 대로 실제 기기가 작동하는지 검증하며 주거환경을 개선할 수 있는 실무 역량을 기릅니다.</p></div>
+<div><h3 style="margin-bottom:16px;color:var(--green)">수업 예시 · 야간 이동 조명 설계</h3>
+<ol class="course-steps">
+<li><span>01</span><h3>피지컬 AI 이론과 생활 동선 분석</h3><p>센서가 움직임을 감지하고 기기가 반응하는 원리를 배웁니다. 거주자가 언제 어디에서 불편을 겪는지 찾아 설계 목표를 정합니다.</p></li>
+<li><span>02</span><h3>AIoT 전용 시뮬레이터로 설계</h3><p>평면도에 센서와 조명을 배치하고, 거주자의 이동 경로와 속도에 맞춰 어디에서 불이 켜지고 얼마나 유지될지 설계합니다.</p></li>
+<li><span>03</span><h3>현장 장치로 실습하고 관제시스템으로 확인</h3><p>실제 주거 현장에서 쓰는 장치를 연결해 직접 걸어 봅니다. 관제시스템에서 작동 기록을 확인하고, 이동 중에 불이 꺼지면 점등 시간을 조정합니다.</p></li>
+</ol></div></div>
+<div class="kit"><div><strong>4시간 실습 후 수강생에게 실습 키트를 제공합니다.</strong>
+<p>실습 패키지 · AIoT 전용 시뮬레이터 + 관제시스템 + 교육 키트</p></div>
+<a class="btn" href="#contact" data-inquiry="1">학과 교육 문의하기</a></div>
+</div></section>
 <section id="contact"><div class="wrap contact"><h2>어떤 사업을 계획하고 계신가요?</h2><p>문의 내용을 작성해 복사한 뒤 샤인시스텍 인스타그램 메시지로 보내주세요.</p>
 <div class="tabs" id="inquiries" role="group" aria-label="문의 유형"></div>
 <textarea id="message" aria-label="수정할 수 있는 문의 문구" spellcheck="false"></textarea><p class="hint">작성한 내용은 자동 전송되지 않습니다. 입주자의 개인정보는 입력하지 마세요.</p>
@@ -377,11 +412,11 @@ function choose(i){
 function compose(i){
  inquiry=i;press('inquiries',i)
  const scope=names[kind]+' / '+[...selected].map(j=>modules[j][0]).join(', ')
- const questions=['[시스템 구축 문의] '+scope+'\n기관·업체명: \n지역 및 공간 수: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[돌봄교육 별도 문의]\n기관명: \n교육 대상과 인원: \n희망 주제: \n일정 및 장소: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
+ const questions=['[시스템 구축 문의] '+scope+'\n기관·업체명: \n지역 및 공간 수: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[대학 피지컬 AI 주거공간 설계 교육 문의]\n대학·학과명: \n수강 학년과 인원: \n희망 일정 및 실습 장소: \n4시간 실습 및 키트 관련 문의: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
  $('message').value=edited[i]?drafts[i]:questions[i];$('feedback').textContent=edited[i]&&i===0?'기존에 작성한 문구를 유지했습니다. 선택한 구성을 확인해 주세요.':''
 }
 $('message').oninput=()=>{drafts[inquiry]=$('message').value;edited[inquiry]=!!drafts[inquiry].trim();$('feedback').textContent=''}
-tabs('types',names,choose);tabs('inquiries',['시스템 구축','돌봄교육','사업 협력'],compose);choose(0)
+tabs('types',names,choose);tabs('inquiries',['시스템 구축','대학 교육','사업 협력'],compose);choose(0)
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{choose(+b.dataset.kind);location.hash='systems';$('systems').scrollIntoView()})
 document.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>compose(+b.dataset.inquiry))
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('feedback').textContent='복사했습니다. 인스타그램에서 @sotolab.iot에 메시지를 보내주세요.'}catch{$('message').select();$('feedback').textContent='선택된 내용을 복사해 주세요.'}}
