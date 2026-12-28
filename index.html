@@ -180,11 +180,17 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
  #edu .course-steps li{padding-left:36px}
  #edu .eyebrow{letter-spacing:0}
 }
+@media(min-width:841px){#nav{gap:clamp(12px,calc(5vw - 34px),40px);white-space:nowrap}}
+#nav .shop-link{color:var(--green)}
+.shop-link{white-space:nowrap;font-weight:700}
+.shop-link:hover{text-decoration:underline;text-underline-offset:4px}
+footer .shop-link{color:#a3efd6}
+.footer-links{display:flex;align-items:center;gap:22px}
 </style></head>
 <body id="home">
 <header><div class="wrap">
 <a class="logo" href="#home" aria-label="샤인시스텍 홈"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 23 22 7l18 16M9 21v16h26V21" stroke="#006f63" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 15q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10" fill="#0f9884"/><circle cx="36" cy="7" r="4" fill="#edaa51"/></svg>샤인시스텍</a>
-<nav id="nav"><a href="#business">사업분야</a><a href="#systems">시스템 구축</a><a href="#tablet">운영 지원</a><a href="#history">구축연혁</a><a href="#edu">대학 교육</a><a href="#about">회사소개</a></nav>
+<nav id="nav"><a href="#business">사업분야</a><a href="#systems">시스템 구축</a><a href="#tablet">운영 지원</a><a href="#history">구축연혁</a><a href="#edu">대학 교육</a><a href="#about">회사소개</a><a class="shop-link" href="https://shinesistech.com/" target="_blank" rel="noopener noreferrer" aria-label="쇼핑몰 (새 탭에서 열기)">쇼핑몰 <span aria-hidden="true">↗</span></a></nav>
 <a class="btn top" href="#contact">도입 상담</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">☰</button>
 </div></header>
 <main>
@@ -324,7 +330,7 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 <div class="tabs" id="inquiries" role="group" aria-label="문의 유형"></div>
 <textarea id="message" aria-label="수정할 수 있는 문의 문구" spellcheck="false"></textarea><p class="hint">작성한 내용은 자동 전송되지 않습니다. 입주자의 개인정보는 입력하지 마세요.</p>
 <div class="row"><button id="copy" class="btn secondary">문의 내용 복사</button><a class="btn" href="https://www.instagram.com/sotolab.iot/" target="_blank" rel="noopener">인스타그램 열기</a></div><p role="status" id="feedback"></p></div></section></main>
-<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong><p>AIoT 스마트홈·스마트돌봄 설계 및 시공　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><a href="#home">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong><p>AIoT 스마트홈·스마트돌봄 설계 및 시공　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><div class="footer-links"><a class="shop-link" href="https://shinesistech.com/" target="_blank" rel="noopener noreferrer" aria-label="쇼핑몰 (새 탭에서 열기)">쇼핑몰 <span aria-hidden="true">↗</span></a><a href="#home">맨 위로 ↑</a></div></div></footer>
 <script>
 const $=id=>document.getElementById(id)
 const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
