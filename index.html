@@ -68,6 +68,25 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 #history h3{margin:5px 0 9px;line-height:1.35;overflow-wrap:anywhere}
 #history a{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:840px){.history-layout{grid-template-columns:1fr;gap:32px}#history li{padding-left:22px}#history h3{font-size:21px}}
+#business .card{
+  display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);
+  --inset:clamp(18px,1.8vw,26px);
+  overflow:hidden;border-radius:18px;border:1px solid var(--line);background:white
+}
+#business .card img,#business .card h3{grid-area:1/1}
+#business .card img{display:block;border-radius:0;aspect-ratio:1.6}
+#business .card h3{
+  position:relative;align-self:end;margin:0;color:white;line-height:1.25;
+  font-size:clamp(24px,2vw,30px);font-weight:750;
+  padding:64px var(--inset) 18px;
+  background:linear-gradient(transparent,rgba(6,28,32,.68) 60%,rgba(6,28,32,.88))
+}
+#business .card p{margin:18px var(--inset);line-height:1.68}
+#business .card button{
+  margin:0 var(--inset);padding:15px 0 17px;border-top:1px solid #e0eae7;
+  justify-content:space-between;text-align:left
+}
+@media(max-width:840px){#business .cards{gap:24px}}
 </style></head>
 <body id="home">
 <header><div class="wrap">
