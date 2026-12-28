@@ -68,25 +68,25 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 #history h3{margin:5px 0 9px;line-height:1.35;overflow-wrap:anywhere}
 #history a{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:840px){.history-layout{grid-template-columns:1fr;gap:32px}#history li{padding-left:22px}#history h3{font-size:21px}}
-#business .card{
-  display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);
-  --inset:clamp(18px,1.8vw,26px);
-  overflow:hidden;border-radius:18px;border:1px solid var(--line);background:white
+.care-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin:24px 0 32px;color:var(--green);font-weight:700}
+.care-links a{padding:6px 0;border-bottom:1px solid var(--line)}
+.care-links a:hover{border-color:currentColor}
+#business .care{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:clamp(36px,4vw,62px) 0;border-top:1px solid var(--line)}
+#business .care:last-child{padding-bottom:0}
+.care-visual{display:grid;overflow:hidden;border-radius:18px}
+.care-visual img,.care-visual h3{grid-area:1/1}
+.care-visual img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover}
+.care-visual h3{align-self:end;position:relative;padding:72px 6% 5%;color:white;line-height:1.25;font-size:clamp(25px,2.6vw,38px);background:linear-gradient(transparent,rgba(6,28,32,.69) 60%,rgba(6,28,32,.9))}
+.care-copy h4{font-size:clamp(24px,2.25vw,34px);line-height:1.36;letter-spacing:-.045em;margin:10px 0 16px;text-wrap:balance}
+.care-copy p{max-width:29em;line-height:1.75}
+.care-copy .more{margin-top:16px;min-height:44px}
+@media(min-width:841px){#senior-care .care-visual{grid-column:2;grid-row:1}#senior-care .care-copy{grid-column:1;grid-row:1}}
+@media(max-width:840px){
+  #business .care{grid-template-columns:minmax(0,1fr);gap:22px;padding:32px 0}
+  .care-copy p{max-width:none;font-size:16px}
+  .care-links{column-gap:16px;font-size:15px;margin:16px 0 24px}
+  .care-copy .more{margin-top:8px}
 }
-#business .card img,#business .card h3{grid-area:1/1}
-#business .card img{display:block;border-radius:0;aspect-ratio:1.6}
-#business .card h3{
-  position:relative;align-self:end;margin:0;color:white;line-height:1.25;
-  font-size:clamp(24px,2vw,30px);font-weight:750;
-  padding:64px var(--inset) 18px;
-  background:linear-gradient(transparent,rgba(6,28,32,.68) 60%,rgba(6,28,32,.88))
-}
-#business .card p{margin:18px var(--inset);line-height:1.68}
-#business .card button{
-  margin:0 var(--inset);padding:15px 0 17px;border-top:1px solid #e0eae7;
-  justify-content:space-between;text-align:left
-}
-@media(max-width:840px){#business .cards{gap:24px}}
 </style></head>
 <body id="home">
 <header><div class="wrap">
@@ -106,11 +106,29 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 </div></section>
 <section id="business"><div class="wrap"><div class="eyebrow">사업분야</div><h2>어떤 공간을 준비하고 계신가요?</h2>
 <p>거주자가 직접 하고 싶은 일과 도움이 필요한 순간에 따라 세 가지 돌봄 구성을 제안합니다.</p>
-<div class="cards">
-<article class="card"><img loading="lazy" src="day.webp" alt="휠체어에서 리모컨으로 블라인드를 조작하는 예시"><h3>장애돌봄</h3><p>자립생활주택과 체험홈에서 손이 닿는 곳에 스위치를 둡니다. 침대나 휠체어에서도 현관 잠금을 해제하고 햇빛을 조절할 수 있습니다.</p><button class="more" data-kind="0">자립생활 지원 구성</button></article>
-<article class="card"><img loading="lazy" src="night.webp" alt="침대부터 욕실까지 은은하게 빛나는 야간 이동 경로 예시"><h3>시니어돌봄</h3><p>고령자 가정과 재가돌봄 주택의 야간 이동 경로를 밝힙니다. 욕실에 평소보다 오래 머물면 지정한 사람에게 확인을 요청하도록 설정합니다.</p><button class="more" data-kind="1">일상생활 지원 구성</button></article>
-<article class="card"><img loading="lazy" src="home.webp" alt="중간집의 스마트 거실 구성 예시"><h3>중간집돌봄</h3><p>퇴원·퇴소 후 집으로 돌아가기 전, 조명과 블라인드를 직접 조작하며 일상을 연습합니다. 입주자가 바뀔 때는 스위치 위치와 접근 권한을 점검합니다.</p><button class="more" data-kind="2">일상복귀 지원 구성</button></article>
-</div></div></section>
+<div class="care-links"><a href="#independent-care">장애돌봄 ↓</a><a href="#senior-care">시니어돌봄 ↓</a><a href="#transition-care">중간집돌봄 ↓</a></div>
+<section class="care" id="independent-care" aria-labelledby="independent-care-title">
+<div class="care-visual"><img loading="lazy" src="day.webp" alt="휠체어에서 리모컨으로 블라인드를 조작하는 예시"><h3 id="independent-care-title">장애돌봄</h3></div>
+<div class="care-copy"><div class="eyebrow">01　자립생활 지원</div>
+<h4>침대에서도 현관 잠금을 풀고 햇빛을 조절합니다</h4>
+<p>자립생활주택과 체험홈에서 손이 닿는 곳에 스위치를 둡니다. 침대나 휠체어에서도 현관 잠금을 해제하고 햇빛을 조절할 수 있습니다.</p>
+<button class="more" data-kind="0">자립생활 지원 구성</button></div>
+</section>
+<section class="care" id="senior-care" aria-labelledby="senior-care-title">
+<div class="care-visual"><img loading="lazy" src="night.webp" alt="침대부터 욕실까지 은은하게 빛나는 야간 이동 경로 예시"><h3 id="senior-care-title">시니어돌봄</h3></div>
+<div class="care-copy"><div class="eyebrow">02　일상생활 지원</div>
+<h4>한밤중 침대에서 욕실까지, 발걸음을 따라 불이 켜집니다</h4>
+<p>고령자 가정과 재가돌봄 주택의 야간 이동 경로를 밝힙니다. 욕실에 평소보다 오래 머물면 지정한 사람에게 확인을 요청하도록 설정합니다.</p>
+<button class="more" data-kind="1">일상생활 지원 구성</button></div>
+</section>
+<section class="care" id="transition-care" aria-labelledby="transition-care-title">
+<div class="care-visual"><img loading="lazy" src="home.webp" alt="중간집의 스마트 거실 구성 예시"><h3 id="transition-care-title">중간집돌봄</h3></div>
+<div class="care-copy"><div class="eyebrow">03　일상복귀 지원</div>
+<h4>집으로 돌아가기 전, 일상을 직접 연습합니다</h4>
+<p>퇴원·퇴소 후 집으로 돌아가기 전, 조명과 블라인드를 직접 조작하며 일상을 연습합니다. 입주자가 바뀔 때는 스위치 위치와 접근 권한을 점검합니다.</p>
+<button class="more" data-kind="2">일상복귀 지원 구성</button></div>
+</section>
+</div></section>
 <section id="systems" class="pale"><div class="wrap"><div class="eyebrow">시스템 구축</div><h2>공간별 AIoT 스마트홈 구성</h2><p>사업을 선택하고 평면도의 버튼을 눌러 보세요. 공간별 기능과 설치 조건을 확인할 수 있습니다.</p>
 <div class="tabs" id="types" role="group" aria-label="사업별 기본 구성"></div>
 <div class="grid"><div><div class="plan" id="plan">
