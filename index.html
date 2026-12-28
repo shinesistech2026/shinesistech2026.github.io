@@ -3,9 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>샤인시스텍 | 스마트돌봄 IoT 시스템 설계·구축</title>
-<meta name="description" content="장애인 자립생활, 시니어 돌봄, 중간집 일상복귀를 지원하는 맞춤형 IoT 시스템. 현장 조사와 설계부터 시공, 관리자 태블릿, 운영 자료와 돌봄교육까지 상담하세요.">
+<title>샤인시스텍 | AIoT 스마트홈·스마트돌봄 설계 및 시공</title>
+<meta name="description" content="샤인시스텍은 인테리어·건축 협력사, 복지기관과 함께 장애인 자립생활주택, 시니어 가정, 중간집에 맞는 AIoT 스마트홈을 설계하고 시공합니다. 강원·포천·부천 구축사례와 공간별 설치 조건을 확인하세요.">
+<link rel="canonical" href="https://shinesistech2026.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="샤인시스텍">
+<meta property="og:url" content="https://shinesistech2026.github.io/">
+<meta property="og:title" content="샤인시스텍 | AIoT 스마트홈·스마트돌봄 설계 및 시공">
+<meta property="og:description" content="샤인시스텍은 인테리어·건축 협력사, 복지기관과 함께 장애인 자립생활주택, 시니어 가정, 중간집에 맞는 AIoT 스마트홈을 설계하고 시공합니다. 강원·포천·부천 구축사례와 공간별 설치 조건을 확인하세요.">
 <meta property="og:image" content="https://shinesistech2026.github.io/home.webp">
+<meta property="og:image:alt" content="창가 블라인드와 관리자 태블릿을 갖춘 스마트홈 거실 예시">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="샤인시스텍 | AIoT 스마트홈·스마트돌봄 설계 및 시공">
+<meta name="twitter:description" content="샤인시스텍은 인테리어·건축 협력사, 복지기관과 함께 장애인 자립생활주택, 시니어 가정, 중간집에 맞는 AIoT 스마트홈을 설계하고 시공합니다. 강원·포천·부천 구축사례와 공간별 설치 조건을 확인하세요.">
+<meta name="twitter:image" content="https://shinesistech2026.github.io/home.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://shinesistech2026.github.io/#organization",
+      "name": "샤인시스텍",
+      "alternateName": "SHINESISTECH",
+      "url": "https://shinesistech2026.github.io/",
+      "sameAs": ["https://www.instagram.com/sotolab.iot/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://shinesistech2026.github.io/#website",
+      "name": "샤인시스텍",
+      "url": "https://shinesistech2026.github.io/",
+      "inLanguage": "ko-KR",
+      "publisher": {"@id": "https://shinesistech2026.github.io/#organization"}
+    },
+    {
+      "@type": "Service",
+      "name": "AIoT 스마트홈·스마트돌봄 설계 및 시공",
+      "url": "https://shinesistech2026.github.io/#systems",
+      "provider": {"@id": "https://shinesistech2026.github.io/#organization"},
+      "description": "장애인 자립생활주택, 시니어 가정, 중간집을 위한 현장 조사, 설계, 기기 설치·연동, 시운전과 운영 인계"
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;font:16px/1.6 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.035em;color:#102e35;word-break:keep-all;--green:#006f63;--line:#ceddd9}h1,h2,h3,p,figure{margin:0}a,button{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;cursor:pointer}button{padding:0;border:0;background:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f79a35;outline-offset:4px}.wrap{width:min(86%,1240px);margin:auto}header{position:sticky;top:0;background:white;z-index:10;border-bottom:1px solid #132d3010}header .wrap,nav,.logo,.row,.btn,.bar,.control,.between{display:flex;align-items:center}header .wrap,.between{justify-content:space-between}.logo{gap:9px;font-size:23px;font-weight:850;letter-spacing:-.065em}.logo svg{width:41px;height:44px}header .wrap{height:80px}nav{gap:clamp(20px,3vw,54px);font-weight:650}nav a:hover,footer a:hover{color:#008371}.btn{width:fit-content;justify-content:center;gap:22px;padding:14px 24px;border-radius:100px;background:var(--green);color:white;font-weight:650;line-height:1.4}.btn:hover{background:#00584f}.btn:after,.more:after{content:'↗';font:20px/1 Arial}.top{padding:12px 21px;font-size:15px}#menu{display:none}
@@ -15,31 +57,42 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 @media(max-width:840px){html{scroll-padding-top:65px}header .wrap{height:65px}.logo svg{width:33px}.top{margin-left:auto;font-size:13px;gap:8px;padding:10px 14px}.top:after{font-size:16px}#menu{display:block;width:36px;height:42px;margin-left:10px;font-size:24px}nav{display:none;position:absolute;top:64px;left:0;background:white;width:100%;padding:15px 5% 25px;box-shadow:0 12px 15px #102c321c}nav.open{display:grid;gap:0}nav a{padding:12px;border-top:1px solid #eee;font-size:17px}.grid,.cards{grid-template-columns:1fr;gap:30px}.steps{grid-template-columns:1fr 1fr;gap:22px}.wrap{width:89%}.hero{height:clamp(540px,76svh,700px)}.hero img{object-position:62% center}.hero:after{background:linear-gradient(90deg,#091e21a6,#071c1e30),linear-gradient(0deg,#08161e88,transparent)}.hero h1{font-size:clamp(33px,7.8vw,51px)}.hero p{font-size:16px;max-width:390px}.hero p br{display:none}.hero .btn{padding:13px 18px;gap:12px;font-size:15px}.bar{bottom:24px;gap:8px}.bar b{margin-left:3px}.track{width:50px}.bar small{font-size:11px}section:not(.hero){padding:64px 0}.eyebrow{font-size:12px}.card button{padding-top:12px}.tabs button{font-size:14px}.plan button{font-size:12px;padding:6px 10px}.tablet{margin:6px;padding:10px}.screen{padding:5%}.widgets div{padding:10px}.widgets b{font-size:16px}.screen .between{font-size:17px}.edu .btn{margin-top:5px}p{font-size:16px}.steps p{font-size:15px}.steps h3{font-size:19px}.contact .btn{font-size:15px;padding:13px 17px;gap:8px}}
 @media(max-width:390px){.hero h1{font-size:8.1vw}.hero .btn{padding:12px;gap:8px}.tabs{gap:5px}.tabs button{padding:9px 11px}.steps{grid-template-columns:1fr}.bar small{font-size:10px}.logo{font-size:18px}.logo svg{width:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#history{border-top:1px solid var(--line)}
+.history-layout{display:grid;grid-template-columns:32% 1fr;gap:6%}
+#history h2{color:var(--green);font-size:clamp(56px,7vw,96px);line-height:1;margin:18px 0}
+#history ol{list-style:none;margin:0;padding:0 0 0 8px}
+#history li{position:relative;padding:0 0 38px 30px;border-left:2px solid var(--line)}
+#history li:last-child{padding-bottom:0;border-color:transparent}
+#history li:before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #e4f4ef}
+#history time,#history a{font-weight:750;color:var(--green)}
+#history h3{margin:5px 0 9px;line-height:1.35;overflow-wrap:anywhere}
+#history a{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:840px){.history-layout{grid-template-columns:1fr;gap:32px}#history li{padding-left:22px}#history h3{font-size:21px}}
 </style></head>
 <body id="home">
 <header><div class="wrap">
 <a class="logo" href="#home" aria-label="샤인시스텍 홈"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 23 22 7l18 16M9 21v16h26V21" stroke="#006f63" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 15q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10" fill="#0f9884"/><circle cx="36" cy="7" r="4" fill="#edaa51"/></svg>샤인시스텍</a>
-<nav id="nav"><a href="#business">사업분야</a><a href="#systems">시스템 구축</a><a href="#tablet">운영 지원</a><a href="#case">구축사례</a><a href="#edu">돌봄교육</a><a href="#about">회사소개</a></nav>
+<nav id="nav"><a href="#business">사업분야</a><a href="#systems">시스템 구축</a><a href="#tablet">운영 지원</a><a href="#history">구축연혁</a><a href="#edu">돌봄교육</a><a href="#about">회사소개</a></nav>
 <a class="btn top" href="#contact">도입 상담</a><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">☰</button>
 </div></header>
 <main>
 <section class="hero">
 <img id="scene" src="home.webp" alt="창가 블라인드와 벽면 관리 태블릿이 있는 거실 예시" fetchpriority="high">
 <div class="wrap">
-<div aria-live="polite"><div class="eyebrow" id="topic">스마트돌봄 IoT 시스템 구축</div>
+<div aria-live="polite"><div class="eyebrow" id="topic">AIoT 스마트홈·스마트돌봄 설계 및 시공</div>
 <h1 id="headline">스스로 생활하는 공간을<br>함께 만듭니다.</h1>
-<p id="lead">거주자의 생활 동선과 기관의 운영 방식에 맞춰<br> 스마트돌봄 시스템을 설계하고 시공합니다.</p></div>
+<p id="lead">인테리어·건축 협력사, 복지기관과 함께<br> 거주자의 생활 동선에 맞는 스마트홈을 만듭니다.</p></div>
 <div class="row"><a class="btn" href="#systems">우리 공간에 맞는 구성</a><a class="btn line" href="#business">사업분야 보기</a></div>
 <div class="bar"><button id="prev" aria-label="이전 공간"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button id="next" aria-label="다음 공간"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><b id="count">01</b><div class="track"><i id="tail"></i></div>03<small id="caption">공간 예시 · 거실</small></div>
 </div></section>
 <section id="business"><div class="wrap"><div class="eyebrow">사업분야</div><h2>어떤 공간을 준비하고 계신가요?</h2>
 <p>거주자가 직접 하고 싶은 일과 도움이 필요한 순간에 따라 세 가지 돌봄 구성을 제안합니다.</p>
 <div class="cards">
-<article class="card"><img src="day.webp" alt="휠체어에서 리모컨으로 블라인드를 조작하는 예시"><h3>장애돌봄</h3><p>자립생활주택과 체험홈에서 손이 닿는 곳에 스위치를 둡니다. 침대나 휠체어에서도 현관 잠금을 해제하고 햇빛을 조절할 수 있습니다.</p><button class="more" data-kind="0">자립생활 지원 구성</button></article>
-<article class="card"><img src="night.webp" alt="침대부터 욕실까지 은은하게 빛나는 야간 이동 경로 예시"><h3>시니어돌봄</h3><p>고령자 가정과 재가돌봄 주택의 야간 이동 경로를 밝힙니다. 욕실에 평소보다 오래 머물면 지정한 사람에게 확인을 요청하도록 설정합니다.</p><button class="more" data-kind="1">일상생활 지원 구성</button></article>
-<article class="card"><img src="home.webp" alt="중간집의 스마트 거실 구성 예시"><h3>중간집돌봄</h3><p>퇴원·퇴소 후 집으로 돌아가기 전, 조명과 블라인드를 직접 조작하며 일상을 연습합니다. 입주자가 바뀔 때는 스위치 위치와 접근 권한을 점검합니다.</p><button class="more" data-kind="2">일상복귀 지원 구성</button></article>
+<article class="card"><img loading="lazy" src="day.webp" alt="휠체어에서 리모컨으로 블라인드를 조작하는 예시"><h3>장애돌봄</h3><p>자립생활주택과 체험홈에서 손이 닿는 곳에 스위치를 둡니다. 침대나 휠체어에서도 현관 잠금을 해제하고 햇빛을 조절할 수 있습니다.</p><button class="more" data-kind="0">자립생활 지원 구성</button></article>
+<article class="card"><img loading="lazy" src="night.webp" alt="침대부터 욕실까지 은은하게 빛나는 야간 이동 경로 예시"><h3>시니어돌봄</h3><p>고령자 가정과 재가돌봄 주택의 야간 이동 경로를 밝힙니다. 욕실에 평소보다 오래 머물면 지정한 사람에게 확인을 요청하도록 설정합니다.</p><button class="more" data-kind="1">일상생활 지원 구성</button></article>
+<article class="card"><img loading="lazy" src="home.webp" alt="중간집의 스마트 거실 구성 예시"><h3>중간집돌봄</h3><p>퇴원·퇴소 후 집으로 돌아가기 전, 조명과 블라인드를 직접 조작하며 일상을 연습합니다. 입주자가 바뀔 때는 스위치 위치와 접근 권한을 점검합니다.</p><button class="more" data-kind="2">일상복귀 지원 구성</button></article>
 </div></div></section>
-<section id="systems" class="pale"><div class="wrap"><div class="eyebrow">시스템 구축</div><h2>한눈에 보는 우리 공간의 IoT</h2><p>사업을 선택하고 평면도의 버튼을 눌러 보세요. 공간별 기능과 설치 조건을 확인할 수 있습니다.</p>
+<section id="systems" class="pale"><div class="wrap"><div class="eyebrow">시스템 구축</div><h2>공간별 AIoT 스마트홈 구성</h2><p>사업을 선택하고 평면도의 버튼을 눌러 보세요. 공간별 기능과 설치 조건을 확인할 수 있습니다.</p>
 <div class="tabs" id="types" role="group" aria-label="사업별 기본 구성"></div>
 <div class="grid"><div><div class="plan" id="plan">
 <svg viewBox="0 0 520 390" aria-hidden="true">
@@ -63,22 +116,24 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 <div><b>05</b><h3>시운전</h3><p>실제 사용 동작을 따라 조작이 편한지, 알림이 잘 전달되는지 확인합니다.</p></div>
 <div><b>06</b><h3>운영 인계</h3><p>담당자에게 태블릿과 시스템 사용법을 안내하고 현장별 자료를 전달합니다.</p></div></div>
 </div></section>
-<section id="case" class="pale"><div class="wrap grid case"><div><div class="eyebrow">구축사례 · 부천 다래주택 중간집</div><h2>입주자가 바뀌어도<br>이어지는 돌봄</h2><p>중간집에서는 새 입주자가 공간에 익숙해지고, 담당자가 바뀌어도 필요한 정보를 찾을 수 있어야 합니다. 부천 다래주택에는 시공 후 공간 안내와 인수인계를 위한 자료를 제공했습니다.</p>
-<h3>시공 후 제공자료 6종</h3><p>입주자용과 관리자용 매뉴얼은 따로 제작했습니다. 현장별 자료 구성과 제공 범위는 상담 시 협의합니다.</p></div>
-<div>
-<details open><summary><span>01</span>공간설계도서</summary><p>공간별 기기 배치와 설치 위치를 도면에서 확인합니다.</p></details>
-<details><summary><span>02</span>입주자·관리자 퀵가이드</summary><p>처음 사용하는 사람도 자주 쓰는 기능과 조작 순서를 빠르게 찾을 수 있습니다.</p></details>
-<details><summary><span>03</span>기기·수납 방수라벨</summary><p>기기와 수납 위치를 표시해 필요한 물품을 찾고 제자리에 보관하도록 돕습니다.</p></details>
-<details><summary><span>04</span>공간 사인물·동선 안내</summary><p>입주자가 생활 공간과 이동 경로를 파악하도록 안내합니다.</p></details>
-<details><summary><span>05</span>물품배치대장·인수인계확인서</summary><p>공간에 배치한 물품을 확인하고 담당자 간 인수인계 내용을 기록합니다.</p></details>
-<details><summary><span>06</span>스마트홈 사용·운영 매뉴얼</summary><p>입주자용은 생활 속 조작 방법을, 관리자용은 시스템 운영과 점검 방법을 설명합니다.</p></details>
-</div></div></section>
+<section id="history" aria-labelledby="history-title">
+<div class="wrap history-layout">
+<div><div class="eyebrow">AIoT 스마트돌봄 구축 연혁</div>
+<h2 id="history-title">2026년</h2></div>
+<ol>
+<li><time datetime="2026-12">12월</time>
+<h3>부천시 중간집 AIoT 스마트홈 구축</h3></li>
+<li><time datetime="2026-12">12월</time>
+<h3>포천시 장애인 가구 스마트홈 구축</h3></li>
+<li><time datetime="2026-07">7월</time>
+<h3>강원특별자치도장애인종합복지관 주거환경개선사업</h3></li>
+</ol></div></section>
 <section id="edu" class="edu"><div class="wrap grid"><div><div class="eyebrow">돌봄교육 · 별도 문의</div><h2>현장에서 배우는 스마트돌봄</h2><p>복지기관, 돌봄 종사자, 공간 운영 담당자를 위한 교육을 별도로 문의하실 수 있습니다.</p></div><div><h3>기관 맞춤형 교육 상담</h3><p style="margin-top:12px">스마트홈 기기 실습, 생활 장면별 활용법, 관리자 태블릿 운영 등 원하는 주제를 알려주세요. 교육 내용과 일정, 장소, 비용은 별도 협의합니다.</p><div class="row"><a class="btn" href="#contact" data-inquiry="1">돌봄교육 문의하기</a></div></div></div></section>
 <section id="contact"><div class="wrap contact"><h2>어떤 사업을 계획하고 계신가요?</h2><p>문의 내용을 작성해 복사한 뒤 샤인시스텍 인스타그램 메시지로 보내주세요.</p>
 <div class="tabs" id="inquiries" role="group" aria-label="문의 유형"></div>
 <textarea id="message" aria-label="수정할 수 있는 문의 문구" spellcheck="false"></textarea><p class="hint">작성한 내용은 자동 전송되지 않습니다. 입주자의 개인정보는 입력하지 마세요.</p>
 <div class="row"><button id="copy" class="btn secondary">문의 내용 복사</button><a class="btn" href="https://www.instagram.com/sotolab.iot/" target="_blank" rel="noopener">인스타그램 열기</a></div><p role="status" id="feedback"></p></div></section></main>
-<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong><p>스마트돌봄 IoT 시스템 설계·구축　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><a href="#home">맨 위로 ↑</a></div></footer>
+<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong><p>AIoT 스마트홈·스마트돌봄 설계 및 시공　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><a href="#home">맨 위로 ↑</a></div></footer>
 <script>
 const $=id=>document.getElementById(id)
 const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
