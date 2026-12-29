@@ -186,6 +186,8 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 .shop-link:hover{text-decoration:underline;text-underline-offset:4px}
 footer .shop-link{color:#a3efd6}
 .footer-links{display:flex;align-items:center;gap:22px}
+#scene[src="bathroom.webp"]{object-position:65% top}
+@media(max-width:840px){.hero:has(#scene[src="bathroom.webp"]):after{background:linear-gradient(0deg,#071e25b5 0%,#071e258c 66%,#071e2510 100%)}}
 </style></head>
 <body id="home">
 <header><div class="wrap">
@@ -201,7 +203,7 @@ footer .shop-link{color:#a3efd6}
 <h1 id="headline">살던 집에서 더 오래,<br>내 일상은 내 손으로.</h1>
 <p id="lead">현관 잠금을 직접 풀고, 밤에도 편하게 욕실을 오갈 수 있습니다.<br> 복지관·지자체와 함께 퇴원 후 일상복귀와 재가생활을 돕는<br> AIoT 스마트홈을 설계하고 시공합니다.</p></div>
 <div class="row"><a class="btn" href="#systems">돌봄 유형별 구성 보기</a><a class="btn line" href="#business">사업분야 보기</a></div>
-<div class="bar"><button id="prev" aria-label="이전 공간"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button id="next" aria-label="다음 공간"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><b id="count">01</b><div class="track"><i id="tail"></i></div>03<small id="caption">공간 예시 · 거실</small></div>
+<div class="bar"><button id="prev" aria-label="이전 공간"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button id="next" aria-label="다음 공간"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><b id="count">01</b><div class="track"><i id="tail" style="width:25%"></i></div>04<small id="caption">공간 예시 · 거실</small></div>
 </div></section>
 <section id="business"><div class="wrap"><div class="eyebrow">사업분야</div><h2>어떤 공간을 준비하고 계신가요?</h2>
 <p>거주자가 직접 하고 싶은 일과 도움이 필요한 순간에 따라 세 가지 돌봄 구성을 제안합니다.</p>
@@ -334,13 +336,14 @@ footer .shop-link{color:#a3efd6}
 <script>
 const $=id=>document.getElementById(id)
 const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
+['bathroom','조명과 천장 환풍기가 설치된 욕실 예시','욕실 시스템 · 자동 조명과 습기 제거','조명은 자동으로,<br>습기는 환풍기로.','욕실에 들어서면 조명이 켜지고,<br> 샤워로 습도가 높아지면 환풍기가 자동으로 습기를 빼줍니다.','욕실'],
 ['day','리모컨으로 블라인드를 조작하는 거주자','장애돌봄 · 자립생활 지원','손이 닿는 자리에서<br>햇빛을 조절합니다.','침대와 휠체어에서 편하게 쓸 수 있도록<br> 스위치 위치와 조작 방식을 맞춥니다.','블라인드'],
 ['night','침실에서 욕실로 이어지는 은은한 조명','시니어돌봄 · 야간 이동 지원','한밤중에도 발걸음에<br>맞춰 길을 밝힙니다.','침대에서 욕실까지 이동하는 속도에 맞춰<br> 불이 켜지는 밝기와 시간을 조정합니다.','야간조명']]
 let current=0
 function slide(n){
- current=(current+n+3)%3
+ current=(current+n+slides.length)%slides.length
  const [img,alt,topic,title,desc,caption]=slides[current]
- $('scene').src=img+'.webp';$('scene').alt=alt;$('topic').textContent=topic;$('headline').innerHTML=title;$('lead').innerHTML=desc;$('caption').textContent='공간 예시 · '+caption;$('count').textContent='0'+(current+1);$('tail').style.width=(current+1)*100/3+'%'
+ $('scene').src=img+'.webp';$('scene').alt=alt;$('topic').textContent=topic;$('headline').innerHTML=title;$('lead').innerHTML=desc;$('caption').textContent='공간 예시 · '+caption;$('count').textContent='0'+(current+1);$('tail').style.width=(current+1)*100/slides.length+'%'
 }
 $('next').onclick=()=>slide(1);$('prev').onclick=()=>slide(-1)
 function menu(open){$('nav').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);$('menu').setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');$('menu').textContent=open?'×':'☰'}
@@ -359,14 +362,14 @@ let kind=0,selected,focusItem=0,inquiry=0,drafts=['','',''],edited=[false,false,
 function tabs(id,labels,fn){labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(i);$(id).append(b)})}
 function press(id,i){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 const points=modules.map(([name,x,y],i)=>{const b=document.createElement('button');b.textContent=name;b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>{focusItem=i;draw()};$('plan').append(b);return b})
-const summaries=['자리에서 현관 잠금 풀기','앉아서 햇빛 조절하기','밤에 욕실 가는 길 밝히기','버튼으로 도움 요청하기','연기·냉장고 문 열림 알아차리기','조명과 환기 자동으로 켜기']
+const summaries=['자리에서 현관 잠금 풀기','앉아서 햇빛 조절하기','밤에 욕실 가는 길 밝히기','버튼으로 도움 요청하기','연기·냉장고 문 열림 알아차리기','자동 조명·환풍기로 습기 제거']
 const benefits=[
  ['현관까지 급히 나가지 않아도 돼요','방문자를 확인한 뒤 침대나 휠체어에서 무선 버튼으로 현관 잠금을 풀 수 있어요.'],
  ['눈이 부실 때 창가까지 갈 필요가 없어요','앉은 자리에서 리모컨으로 햇빛을 조절해요. 아침에 일어나는 시간에 맞춰 블라인드가 열리도록 예약할 수도 있어요.'],
  ['한밤중에 벽을 더듬어 스위치를 찾지 않아도 돼요','침대에서 일어나 움직이면 침실과 복도에 은은한 불이 켜져요. 욕실까지 걷는 속도에 맞춰 불이 켜져 있는 시간을 정할 수 있어요.'],
  ['휴대전화가 멀리 있어도 도움을 청할 수 있어요','소파 옆처럼 손이 닿는 곳에 비상버튼을 두면, 갑자기 몸을 일으키기 힘들 때 미리 정한 사람에게 도움을 요청할 수 있어요.'],
  ['소리를 놓쳐도 불빛으로 연기 알림을 확인해요','연기가 감지되면 소리와 빛으로 알려 줘요. 냉장고 문이 오래 열려 있을 때도 알림을 받아 다시 닫을 수 있어요.'],
- ['젖은 손으로 조명이나 환풍기 스위치를 만질 일이 줄어요','욕실에 들어가면 불이 켜지고 습도가 높아지면 환풍기가 돌아가요. 앉은 자리에서도 비상버튼으로 도움을 요청할 수 있어요.']
+ ['들어서면 불이 켜지고, 샤워 후 습기도 자동으로 빠져요','욕실에 들어가면 조명이 켜지고 습도가 높아지면 환풍기가 자동으로 돌아가요. 젖은 손으로 스위치를 누를 필요가 없어요. 앉은 자리에서도 비상버튼으로 도움을 요청할 수 있어요.']
 ]
 const systemRows=modules.map(([name,,,how,why],j)=>{
  const row=document.createElement('div'),detail=document.createElement('article')
