@@ -203,6 +203,9 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 #backTop:focus-visible{outline:3px solid #54d6ae;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){#backTop{transition:opacity .2s,transform .2s,visibility .2s}}
 @media(max-width:840px){footer{padding-bottom:88px}}
+#systems #carePDF{border:1px solid var(--green);color:var(--green);background:white;gap:10px;padding:13px 18px}
+#systems #carePDF:hover{background:#def3ee}
+#systems #carePDF:after{content:"↓"}
 </style></head>
 <body id="home">
 <header><div class="wrap">
@@ -255,7 +258,7 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <path d="M39 10h132m137 0h150M211 380h60" stroke="#86bfae" stroke-width="8"/><path d="M212 378v-58a58 58 0 0 1 58 58" fill="none" stroke="#849490" stroke-width="2"/>
 </svg></div><p class="hint">초록색은 구성에 포함된 시스템입니다. 평면도는 설명용 예시입니다.</p></div>
 <div><h3 id="config" aria-live="polite"></h3><div id="options" class="system-list"></div><p class="hint">공통 제공 · 관리자 태블릿과 허브·네트워크 구성<br>센서 알림은 상황 확인을 돕는 보조 수단이며 응급 신고나 구조를 대신하지 않습니다.</p>
-<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a></div></div></div>
+<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a><a class="btn" id="carePDF" href="independent.pdf" download="샤인시스텍_장애돌봄.pdf" aria-describedby="pdfNote">장애돌봄 PDF 받기</a></div><p class="hint" id="pdfNote">소개자료에는 유형별 기본 구성이 담겨 있습니다. 추가 선택은 반영되지 않습니다.</p></div></div>
 <h3 class="overview">공간마다 어떤 일이 편해질까요?</h3>
 <div id="detail" class="system-details"></div>
 <details id="install-notes"><summary>기관·시공 담당자를 위한 설치 전 확인사항</summary><div id="notes"></div></details>
@@ -490,6 +493,10 @@ function draw(){
  if(inquiry===0)compose(0)
 }
 function choose(i){
+ const pdfLink=$('carePDF')
+ pdfLink.href=['independent.pdf','senior.pdf','transition.pdf'][i]
+ pdfLink.download='샤인시스텍_'+names[i]+'_AIoT_스마트홈.pdf'
+ pdfLink.textContent=names[i]+' PDF 받기 · '+[4,4,5][i]+'쪽'
  kind=i;press('types',i);selected=new Set(base[i]);focusItem=base[i][0]
  groupSystems()
  $('install-notes').open=false
