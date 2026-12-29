@@ -251,7 +251,7 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <div class="care-visual"><img loading="lazy" src="night.webp" alt="침대부터 욕실까지 은은하게 빛나는 야간 이동 경로 예시"><h3 id="senior-care-title">시니어돌봄</h3></div>
 <div class="care-copy"><div class="eyebrow">02　일상생활 지원</div>
 <h4>한밤중 침대에서 욕실까지, 발걸음을 따라 불이 켜집니다</h4>
-<p>고령자 가정과 재가돌봄 주택의 야간 이동 경로를 밝힙니다. 욕실에 평소보다 오래 머물면 지정한 사람에게 확인을 요청하도록 설정합니다.</p>
+<p>고령자 가정과 재가돌봄 주택의 야간 이동 경로를 밝힙니다. 욕실은 조명이 자동으로 켜지고, 기본 구성인 복합환풍기 T1으로 목욕 전에는 공기를 데우고 샤워 후에는 습기를 빼냅니다.</p>
 <button class="more" data-kind="1">일상생활 지원 구성</button></div>
 </section>
 <section class="care" id="transition-care" aria-labelledby="transition-care-title">
@@ -272,7 +272,7 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <path d="M39 10h132m137 0h150M211 380h60" stroke="#86bfae" stroke-width="8"/><path d="M212 378v-58a58 58 0 0 1 58 58" fill="none" stroke="#849490" stroke-width="2"/>
 </svg></div><p class="hint">초록색은 구성에 포함된 시스템입니다. 평면도는 설명용 예시입니다.</p><div id="shownSystem" aria-live="polite"><b></b><span></span><a></a></div></div>
 <div><h3 id="config" aria-live="polite"></h3><div id="options" class="system-list"></div><p class="hint">공통 제공 · 관리자 태블릿과 허브·네트워크 구성<br>센서 알림은 상황 확인을 돕는 보조 수단이며 응급 신고나 구조를 대신하지 않습니다.</p>
-<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a><a class="btn" id="carePDF" href="independent.pdf?v=4" download="샤인시스텍_장애돌봄.pdf" aria-describedby="pdfNote">장애돌봄 PDF 받기</a></div><p class="hint" id="pdfNote">브로셔 2쪽에서 기본 구성과 추가 가능한 시스템을 확인하세요. 브로셔는 유형별 안내 자료이며, 선택한 항목은 상담 초안에서 확인할 수 있습니다.</p></div></div>
+<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a><a class="btn" id="carePDF" href="independent.pdf?v=5" download="샤인시스텍_장애돌봄.pdf" aria-describedby="pdfNote">장애돌봄 PDF 받기</a></div><p class="hint" id="pdfNote">브로셔 2쪽에서 기본 구성과 추가 가능한 시스템을 확인하세요. 브로셔는 유형별 안내 자료이며, 선택한 항목은 상담 초안에서 확인할 수 있습니다.</p></div></div>
 <h3 class="overview">시스템별 작동 방식과 생활 속 변화</h3>
 <div id="detail" class="system-details"></div>
 <details id="install-notes"><summary>기관·시공 담당자를 위한 설치 전 확인사항</summary><div id="notes"></div></details>
@@ -373,7 +373,7 @@ const $=id=>document.getElementById(id)
 const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
 ['day','리모컨으로 블라인드를 조작하는 거주자','장애돌봄 · 자립생활 지원','손이 닿는 자리에서<br>햇빛을 조절합니다.','침대와 휠체어에서 편하게 쓸 수 있도록<br> 스위치 위치와 조작 방식을 맞춥니다.','블라인드'],
 ['night','침실에서 욕실로 이어지는 은은한 조명','시니어돌봄 · 야간 이동 지원','한밤중에도 발걸음에<br>맞춰 길을 밝힙니다.','침대에서 욕실까지 이동하는 속도에 맞춰<br> 불이 켜지는 밝기와 시간을 조정합니다.','야간조명'],
-['bathroom','조명과 천장 환풍기가 설치된 중간집 욕실 예시','중간집돌봄 · 퇴원 후 일상복귀','집으로 돌아가기 전,<br>일상을 다시 익힙니다.','욕실에 들어서면 조명이 켜지고,<br> 샤워 후에는 환풍기가 자동으로 습기를 빼줍니다.','욕실']]
+['bathroom','조명과 천장 복합환풍기가 설치된 중간집 욕실 예시','중간집돌봄 · 퇴원 후 일상복귀','집으로 돌아가기 전,<br>일상을 다시 익힙니다.','욕실에 들어서면 조명이 켜지고,<br> 샤워 후에는 복합환풍기 T1이 습기를 빼줍니다.','욕실']]
 function updateBackTop(){$('backTop').classList.toggle('visible',window.scrollY>window.innerHeight*.5)}
 window.addEventListener('scroll',updateBackTop,{passive:true})
 window.addEventListener('resize',updateBackTop)
@@ -483,13 +483,13 @@ const systemGuide=[
  ],
  [
   "욕실 시스템",
-  "재실 감지와 자동 조명",
-  "입실하면 조명이 켜집니다. 앉아 있는 동안에도 불이 유지되도록 설정하고, 퇴실을 감지하면 잠시 뒤 꺼집니다.",
-  "습도에 따른 환기, 비상버튼, 장시간 체류 알림은 별도입니다.",
+  "자동 조명과 복합환풍기 T1",
+  "입실하면 조명이 켜집니다. 샤워 후 습도가 설정값을 넘으면 T1이 환기를 시작하고, 습도가 낮아지면 멈추도록 설정합니다.",
+  "복합환풍기 T1은 기본 포함입니다. 천장과 배기 덕트를 확인해 설치하고 습도 기준을 조정합니다. 비상버튼과 장시간 체류 알림은 별도입니다.",
   [
-   "앉은 자세로 벽 스위치에 손을 뻗는 부담을 덜 수 있습니다.",
-   "밤에 욕실에 들어설 때 스위치를 더듬지 않아도 됩니다.",
-   "욕실을 혼자 이용할 때 어느 단계에서 도움이 필요한지 확인합니다."
+   "앉은 자리에서 조명과 환기 스위치에 손을 뻗는 부담을 덜 수 있습니다.",
+   "목욕 전 온풍으로 욕실을 데우고, 샤워 후에는 환기를 끄러 다시 들어갈 필요가 줄어듭니다.",
+   "목욕 전 온풍을 켜고 샤워 후 자동 환기를 확인하며 욕실을 스스로 관리하는 연습을 합니다."
   ]
  ]
 ]
@@ -497,14 +497,14 @@ const coords=[[48,89],[21,23],[39,52],[72,30],[78,69],[18,69]]
 const modules=systemGuide.map(([title,,scene,note],j)=>[title,...coords[j],scene,note])
 const careKeys=['independent','senior','transition']
 const orderedSystems=i=>base[i].concat(modules.map((_,j)=>j).filter(j=>!base[i].includes(j)))
-const pdfPath=i=>careKeys[i]+'.pdf?v=4'
+const pdfPath=i=>careKeys[i]+'.pdf?v=5'
 const names=['장애돌봄','시니어돌봄','중간집돌봄'],base=[[0,1,2,5],[0,2,4,5],[0,1,2,3,4,5]]
 let kind=0,selected,focusItem=0,inquiry=0,drafts=['','',''],edited=[false,false,false]
 function tabs(id,labels,fn){labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(i);$(id).append(b)})}
 function press(id,i){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 const points=modules.map(([name,x,y],i)=>{const b=document.createElement('button');b.textContent=name;b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>{focusItem=i;draw()};$('plan').append(b);return b})
 const summaries=systemGuide.map(s=>s[1])
-const devices=['G4 비디오 도어벨 · W100 실내 스위치 · M200 허브 · L100 도어락','T1 무선 리모트 스위치 · 전동 롤블라인드','H1 무선 노브 · 무선 센서등','H1 무선 노브 · FP2 재실센서','T2 다운라이트 · T1 열림 감지센서','FP300 재실센서 · H2 조명 스위치']
+const devices=['G4 비디오 도어벨 · W100 실내 스위치 · M200 허브 · L100 도어락','T1 무선 리모트 스위치 · 전동 롤블라인드','H1 무선 노브 · 무선 센서등','H1 무선 노브 · FP2 재실센서','T2 다운라이트 · T1 열림 감지센서','복합환풍기 T1(온풍·환기·건조) · FP300 재실센서 · H2 조명 스위치']
 const mallIds=[142,141,140,139,138,134]
 const systemRows=modules.map(([name,,,how,why],j)=>{
  const row=document.createElement('div'),detail=document.createElement('article')
@@ -517,6 +517,10 @@ const systemRows=modules.map(([name,,,how,why],j)=>{
  note.innerHTML='<b>'+name+'</b>'+how+' '+why
  detail.id='care-'+j
  detail.innerHTML='<h4><span class="num"></span>'+name+'<small></small></h4><div><strong></strong><p><b>'+(j===0?'방문자 확인과 직접 제어':'자동화 시나리오')+'</b>'+how+'</p><p><b>주요 장치</b>'+devices[j]+'</p><p class="scope">'+why+'</p><div class="shop-system"><a class="page-link" target="_blank" rel="noopener"></a><a href="https://shinesistech.com/product/detail.html?product_no='+mallIds[j]+'" target="_blank" rel="noopener noreferrer">샤인몰 '+name+' 보기 ↗</a></div></div>'
+ if(j===5){
+  detail.querySelector('.shop-system a:last-child').textContent='샤인몰 조명 패키지 보기 (T1 미포함) ↗'
+  detail.querySelector('p b').textContent='자동화 시나리오 예시'
+ }
  return {row,detail,input,note}
 })
 function groupSystems(){
