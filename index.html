@@ -206,6 +206,20 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 #systems #carePDF{border:1px solid var(--green);color:var(--green);background:white;gap:10px;padding:13px 18px}
 #systems #carePDF:hover{background:#def3ee}
 #systems #carePDF:after{content:"↓"}
+#systems .system-line{grid-template-columns:7.6em minmax(0,1fr) auto}
+#systems .system-line button{white-space:nowrap}
+#systems .plan button{padding:7px 10px;font-size:clamp(12px,1.12vw,14px)}
+#systems .system-details article{scroll-margin-top:90px;grid-template-columns:minmax(170px,21%) 1fr}
+#systems .system-details .num{display:block;color:#966226;font-size:14px;margin-bottom:4px}
+#systems .system-details .scope{font-size:15px;color:#536865;margin-top:6px}
+#systems .system-details p b{margin-top:10px}
+#systems .shop-system{margin-top:6px}
+#shownSystem{margin-top:18px;padding:18px 20px;background:#fff;border-left:4px solid #d79b4c;line-height:1.6}
+#shownSystem span{display:block;margin:5px 0}
+#shownSystem a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#install-notes p b{min-width:8.4em}
+@media(max-width:760px){#systems .system-details article{grid-template-columns:1fr}#systems .system-details .num{display:inline;margin-right:8px}}
+@media(max-width:540px){#systems .system-line{grid-template-columns:1fr auto;gap:2px 6px}#systems .system-line span{grid-row:2;grid-column:1/-1;font-size:13px}#systems .plan button{font-size:clamp(10px,3.1vw,13px);padding:5px 7px;line-height:1.35}#systems .system-details small{display:block;margin:4px 0}}
 </style></head>
 <body id="home">
 <header><div class="wrap">
@@ -248,7 +262,7 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <button class="more" data-kind="2">일상복귀 지원 구성</button></div>
 </section>
 </div></section>
-<section id="systems" class="pale"><div class="wrap"><div class="eyebrow">시스템 구축</div><h2>공간별 AIoT 스마트홈 구성</h2><p>돌봄 유형을 고르면 기본 구성부터 볼 수 있습니다. 평면도에서 공간을 누르면 해당 항목이 강조됩니다.</p>
+<section id="systems" class="pale"><div class="wrap"><div class="eyebrow">시스템 구축</div><h2>공간별 AIoT 스마트홈 구성</h2><p>돌봄 유형을 고르면 기본 구성과 추가할 수 있는 시스템이 표시됩니다. 평면도에서 시스템을 선택해 생활이 어떻게 달라지는지 확인하세요.</p>
 <div class="tabs" id="types" role="group" aria-label="사업별 기본 구성"></div>
 <div class="grid"><div><div class="plan" id="plan">
 <svg viewBox="0 0 520 390" aria-hidden="true">
@@ -256,10 +270,10 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <path fill="#d5e6e6" d="M14 258h169v118H14z"/><path d="M13 254h124m46 0h27v-37m0-55V12M187 254v124m108 0V256h35m53 0h127" stroke="#3a5858" stroke-width="6" fill="none"/>
 <g fill="#fcfaf5" stroke="#bcb9ad" stroke-width="2"><rect x="35" y="34" width="137" height="148" rx="6"/><rect x="42" y="42" width="54" height="29" rx="6"/><rect x="106" y="42" width="55" height="29" rx="6"/><path fill="#cbdcd2" d="M35 84h137v98H35z"/><path d="M248 38h32v119h-32z"/><rect x="316" y="75" width="72" height="64" rx="22"/><path d="M399 38h83v145h-50v-95h-33z"/><path d="M315 352h155v-82h24v97H315z"/><circle cx="47" cy="288" r="17"/><rect x="30" y="329" width="85" height="33" rx="13"/></g>
 <path d="M39 10h132m137 0h150M211 380h60" stroke="#86bfae" stroke-width="8"/><path d="M212 378v-58a58 58 0 0 1 58 58" fill="none" stroke="#849490" stroke-width="2"/>
-</svg></div><p class="hint">초록색은 구성에 포함된 시스템입니다. 평면도는 설명용 예시입니다.</p></div>
+</svg></div><p class="hint">초록색은 구성에 포함된 시스템입니다. 평면도는 설명용 예시입니다.</p><div id="shownSystem" aria-live="polite"><b></b><span></span><a></a></div></div>
 <div><h3 id="config" aria-live="polite"></h3><div id="options" class="system-list"></div><p class="hint">공통 제공 · 관리자 태블릿과 허브·네트워크 구성<br>센서 알림은 상황 확인을 돕는 보조 수단이며 응급 신고나 구조를 대신하지 않습니다.</p>
-<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a><a class="btn" id="carePDF" href="independent.pdf" download="샤인시스텍_장애돌봄.pdf" aria-describedby="pdfNote">장애돌봄 PDF 받기</a></div><p class="hint" id="pdfNote">소개자료에는 유형별 기본 구성이 담겨 있습니다. 추가 선택은 반영되지 않습니다.</p></div></div>
-<h3 class="overview">공간마다 어떤 일이 편해질까요?</h3>
+<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a><a class="btn" id="carePDF" href="independent.pdf?v=4" download="샤인시스텍_장애돌봄.pdf" aria-describedby="pdfNote">장애돌봄 PDF 받기</a></div><p class="hint" id="pdfNote">브로셔 2쪽에서 기본 구성과 추가 가능한 시스템을 확인하세요. 브로셔는 유형별 안내 자료이며, 선택한 항목은 상담 초안에서 확인할 수 있습니다.</p></div></div>
+<h3 class="overview">시스템별 작동 방식과 생활 속 변화</h3>
 <div id="detail" class="system-details"></div>
 <details id="install-notes"><summary>기관·시공 담당자를 위한 설치 전 확인사항</summary><div id="notes"></div></details>
 </div></section>
@@ -411,35 +425,87 @@ function menu(open){$('nav').classList.toggle('open',open);$('menu').setAttribut
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 document.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const modules=[
-['도어락',46,87,'방문자를 확인한 뒤 무선 버튼으로 현관 잠금을 해제합니다.','문을 밀거나 당기기 어렵다면 자동문 연동 가능 여부를 별도로 확인합니다.'],
-['블라인드',20,25,'기상 시간에 맞춰 열거나 리모컨으로 원하는 높이에서 멈춥니다.','창 크기와 모터 전원, 침대와 휠체어에서 리모컨에 손이 닿는지 확인합니다.'],
-['야간조명',39,54,'밤에 움직임을 감지하면 침실과 복도 조명이 낮은 밝기로 켜집니다.','천천히 걸을 때도 중간에 꺼지지 않도록 점등 시간을 조정합니다.'],
-['거실',70,31,'비상버튼으로 지정한 사람에게 도움을 요청합니다. 낙상 감지와 카메라 연동은 현장에서 시험합니다.','카메라 사용 시 촬영 동의, 열람 권한과 확인 후 종료 절차를 정합니다.'],
-['주방',76,80,'연기가 감지되면 소리와 빛으로 알리고 냉장고 문이 오래 열려 있으면 확인을 요청합니다.','불빛이 잘 보이는 위치를 찾습니다. 냉장고 문 열림 기록만으로 식사 여부를 판단할 수 없습니다.'],
-['욕실',18,80,'입실 시 조명과 습도에 따른 환기를 자동화하고, 비상버튼으로 도움을 요청합니다.','앉은 자세에서 버튼이 닿는지, 기기의 방수 등급과 환풍기 제어 방식이 적합한지 확인합니다.']]
+const systemGuide=[
+ [
+  "도어락 시스템",
+  "방문자 확인과 잠금 해제",
+  "초인종이 울리면 휴대폰으로 방문자를 확인합니다. 거주자가 실내 버튼을 누를 때만 현관 잠금이 풀립니다.",
+  "잠금을 풀어도 문은 직접 열어야 합니다. 자동문 연동은 별도입니다.",
+  [
+   "휠체어나 침대에서 직접 방문객을 맞을 수 있습니다.",
+   "초인종 소리에 서둘러 현관까지 갈 필요가 줄어듭니다.",
+   "방문자를 확인하고 문을 열지 스스로 결정하는 과정을 연습합니다."
+  ]
+ ],
+ [
+  "블라인드 시스템",
+  "예약 개폐와 햇빛 조절",
+  "예약한 기상 시각에 블라인드가 올라갑니다. 햇빛이 강하면 무선 스위치로 원하는 높이까지 내립니다.",
+  "창 한 곳을 기준으로 창 크기와 모터 전원 위치를 확인합니다.",
+  [
+   "도움을 기다리지 않고 앉은 자리에서 눈부심을 줄입니다.",
+   "창가까지 오가지 않고 생활 시간에 맞춰 빛을 조절합니다.",
+   "직접 열고 닫는 방법과 예약 기능 중 귀가 후 쓸 방식을 찾습니다."
+  ]
+ ],
+ [
+  "야간조명 시스템",
+  "야간 움직임 감지와 점등",
+  "어두울 때 침대 옆에서 움직이면 센서등이 발밑을 비춥니다. 움직임이 멎고 일정 시간이 지나면 꺼집니다.",
+  "침실 조명과 센서등을 배치합니다. 복도 확장은 별도입니다.",
+  [
+   "침대에서 휠체어로 옮겨 앉을 때 발밑을 살필 수 있습니다.",
+   "스위치를 찾으러 어둠 속을 먼저 걷는 불편을 줄입니다.",
+   "밤길을 직접 걸어 보며 귀가할 집에 조명이 필요한 곳을 찾습니다."
+  ]
+ ],
+ [
+  "거실 시스템",
+  "재실 감지와 조명 제어",
+  "거실에 들어서면 조명이 켜집니다. 노브를 돌려 밝기를 조절하고, 거실이 일정 시간 비면 불이 꺼집니다.",
+  "온습도를 확인할 수 있습니다. 비상버튼과 낙상 감지 연동은 별도입니다.",
+  [
+   "벽 스위치에 손을 뻗지 않고 쉬는 자리에서 밝기를 조절합니다.",
+   "불을 끄러 거실로 다시 돌아가는 수고를 덜 수 있습니다.",
+   "독서와 휴식에 맞춰 스스로 밝기를 바꾸는 연습을 합니다."
+  ]
+ ],
+ [
+  "주방 시스템",
+  "조리 조명과 문 열림 알림",
+  "입실하면 주방 조명이 켜집니다. 냉장고 문이 설정 시간 이상 열려 있으면 휴대폰에 알림이 옵니다.",
+  "연기 감지와 경보는 별도입니다. 문 열림 기록만으로 식사 여부를 판단할 수 없습니다.",
+  [
+   "양손이 자유롭지 않을 때도 밝은 곳에서 식사를 준비합니다.",
+   "덜 닫힌 냉장고 문을 알아차리고 직접 닫을 수 있습니다.",
+   "식사 준비부터 냉장고 문을 닫는 마무리까지 연습합니다."
+  ]
+ ],
+ [
+  "욕실 시스템",
+  "재실 감지와 자동 조명",
+  "입실하면 조명이 켜집니다. 앉아 있는 동안에도 불이 유지되도록 설정하고, 퇴실을 감지하면 잠시 뒤 꺼집니다.",
+  "습도에 따른 환기, 비상버튼, 장시간 체류 알림은 별도입니다.",
+  [
+   "앉은 자세로 벽 스위치에 손을 뻗는 부담을 덜 수 있습니다.",
+   "밤에 욕실에 들어설 때 스위치를 더듬지 않아도 됩니다.",
+   "욕실을 혼자 이용할 때 어느 단계에서 도움이 필요한지 확인합니다."
+  ]
+ ]
+]
+const coords=[[48,89],[21,23],[39,52],[72,30],[78,69],[18,69]]
+const modules=systemGuide.map(([title,,scene,note],j)=>[title,...coords[j],scene,note])
+const careKeys=['independent','senior','transition']
+const orderedSystems=i=>base[i].concat(modules.map((_,j)=>j).filter(j=>!base[i].includes(j)))
+const pdfPath=i=>careKeys[i]+'.pdf?v=4'
 const names=['장애돌봄','시니어돌봄','중간집돌봄'],base=[[0,1,2,5],[0,2,4,5],[0,1,2,3,4,5]]
 let kind=0,selected,focusItem=0,inquiry=0,drafts=['','',''],edited=[false,false,false]
 function tabs(id,labels,fn){labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(i);$(id).append(b)})}
 function press(id,i){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 const points=modules.map(([name,x,y],i)=>{const b=document.createElement('button');b.textContent=name;b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>{focusItem=i;draw()};$('plan').append(b);return b})
-const summaries=['자리에서 현관 잠금 풀기','앉아서 햇빛 조절하기','밤에 욕실 가는 길 밝히기','버튼으로 도움 요청하기','연기·냉장고 문 열림 알아차리기','자동 조명·환풍기로 습기 제거']
-const benefits=[
- ['현관까지 급히 나가지 않아도 돼요','방문자를 확인한 뒤 침대나 휠체어에서 무선 버튼으로 현관 잠금을 풀 수 있어요.'],
- ['눈이 부실 때 창가까지 갈 필요가 없어요','앉은 자리에서 리모컨으로 햇빛을 조절해요. 아침에 일어나는 시간에 맞춰 블라인드가 열리도록 예약할 수도 있어요.'],
- ['한밤중에 벽을 더듬어 스위치를 찾지 않아도 돼요','침대에서 일어나 움직이면 침실과 복도에 은은한 불이 켜져요. 욕실까지 걷는 속도에 맞춰 불이 켜져 있는 시간을 정할 수 있어요.'],
- ['휴대전화가 멀리 있어도 도움을 청할 수 있어요','소파 옆처럼 손이 닿는 곳에 비상버튼을 두면, 갑자기 몸을 일으키기 힘들 때 미리 정한 사람에게 도움을 요청할 수 있어요.'],
- ['소리를 놓쳐도 불빛으로 연기 알림을 확인해요','연기가 감지되면 소리와 빛으로 알려 줘요. 냉장고 문이 오래 열려 있을 때도 알림을 받아 다시 닫을 수 있어요.'],
- ['들어서면 불이 켜지고, 샤워 후 습기도 자동으로 빠져요','욕실에 들어가면 조명이 켜지고 습도가 높아지면 환풍기가 자동으로 돌아가요. 젖은 손으로 스위치를 누를 필요가 없어요. 앉은 자리에서도 비상버튼으로 도움을 요청할 수 있어요.']
-]
-const mallSystems=[
- [142,'현관','방문자 확인과 잠금 해제 · 자동문 연동 별도'],
- [141,'블라인드','창 한 곳의 전동 롤블라인드와 무선 스위치'],
- [140,'야간조명','침실 조명과 센서등 2개 · 복도 확장 별도'],
- [139,'거실','조명과 실내 환경 제어 · 비상버튼과 낙상 감지 연동 별도'],
- [138,'주방','조명과 냉장고 문 열림 알림 · 연기 감지와 경보 별도'],
- [134,'욕실','자동 조명 제어 · 환풍기와 비상버튼 별도']
-]
+const summaries=systemGuide.map(s=>s[1])
+const devices=['G4 비디오 도어벨 · W100 실내 스위치 · M200 허브 · L100 도어락','T1 무선 리모트 스위치 · 전동 롤블라인드','H1 무선 노브 · 무선 센서등','H1 무선 노브 · FP2 재실센서','T2 다운라이트 · T1 열림 감지센서','FP300 재실센서 · H2 조명 스위치']
+const mallIds=[142,141,140,139,138,134]
 const systemRows=modules.map(([name,,,how,why],j)=>{
  const row=document.createElement('div'),detail=document.createElement('article')
  row.className='system-line'
@@ -449,18 +515,8 @@ const systemRows=modules.map(([name,,,how,why],j)=>{
  input.onchange=()=>{input.checked?selected.add(j):selected.delete(j);focusItem=j;draw()}
  const note=document.createElement('p')
  note.innerHTML='<b>'+name+'</b>'+how+' '+why
- detail.innerHTML='<h4>'+name+'<small></small></h4><p><strong>'+benefits[j][0]+'</strong>'+benefits[j][1]+'</p>'
- const [productId,room,scopeText]=mallSystems[j]
- const offer=document.createElement('span')
- offer.className='shop-system'
- const shopLink=document.createElement('a')
- shopLink.href='https://shinesistech.com/product/detail.html?product_no='+productId
- shopLink.target='_blank'
- shopLink.rel='noopener noreferrer'
- shopLink.textContent='샤인몰 '+room+' 시스템 보기 ↗'
- shopLink.setAttribute('aria-label','샤인몰 '+room+' 시스템 보기 (새 탭)')
- offer.append(shopLink,scopeText)
- detail.querySelector('p').append(offer)
+ detail.id='care-'+j
+ detail.innerHTML='<h4><span class="num"></span>'+name+'<small></small></h4><div><strong></strong><p><b>'+(j===0?'방문자 확인과 직접 제어':'자동화 시나리오')+'</b>'+how+'</p><p><b>주요 장치</b>'+devices[j]+'</p><p class="scope">'+why+'</p><div class="shop-system"><a class="page-link" target="_blank" rel="noopener"></a><a href="https://shinesistech.com/product/detail.html?product_no='+mallIds[j]+'" target="_blank" rel="noopener noreferrer">샤인몰 '+name+' 보기 ↗</a></div></div>'
  return {row,detail,input,note}
 })
 function groupSystems(){
@@ -482,6 +538,13 @@ function draw(){
   const active=focusItem===i, included=selected.has(i),fixed=base[kind].includes(i)
   b.classList.toggle('on',included);b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)
   const {row,detail,input}=systemRows[i]
+  const index=orderedSystems(kind).indexOf(i)
+  detail.querySelector('strong').textContent=systemGuide[i][4][kind]
+  detail.querySelector('.num').textContent='0'+(index+1)
+  const page=detail.querySelector('.page-link')
+  page.href=pdfPath(kind)+'#page='+(4+index)
+  page.textContent='브로셔 '+(4+index)+'쪽 보기 ↗'
+  page.setAttribute('aria-label',names[kind]+' '+modules[i][0]+' 브로셔 '+(4+index)+'쪽 보기 (새 탭)')
   row.classList.toggle('current',active);detail.classList.toggle('current',active)
   row.querySelector('button').setAttribute('aria-pressed',active)
   row.querySelector('b').hidden=!fixed
@@ -490,13 +553,21 @@ function draw(){
   detail.querySelector('small').textContent=fixed?'기본 구성':included?'추가 선택됨':'추가 가능'
  })
  $('config').textContent=names[kind]+' · '+selected.size+'개 시스템'
+ $('pdfNote').textContent='브로셔 2쪽에서 '+(base[kind].length===6?'기본 시스템 6종을 확인하세요.':'기본 4종과 추가 가능한 2종을 확인하세요. 선택한 항목은 상담 초안에 반영됩니다.')
+ const pos=orderedSystems(kind).indexOf(focusItem)
+ const summary=$('shownSystem')
+ summary.querySelector('b').textContent='0'+(pos+1)+'　'+modules[focusItem][0]+' · '+systemRows[focusItem].detail.querySelector('small').textContent
+ summary.querySelector('span').textContent=systemGuide[focusItem][4][kind]
+ summary.querySelector('a').href='#care-'+focusItem
+ summary.querySelector('a').textContent='작동 과정과 장치 보기 ↓'
+ summary.querySelector('a').onclick=()=>{systemRows[focusItem].detail.scrollIntoView({block:'start'})}
  if(inquiry===0)compose(0)
 }
 function choose(i){
  const pdfLink=$('carePDF')
- pdfLink.href=['independent.pdf?v=3','senior.pdf?v=3','transition.pdf?v=3'][i]
+ pdfLink.href=pdfPath(i)
  pdfLink.download='샤인시스텍_'+names[i]+'_AIoT_스마트홈.pdf'
- pdfLink.textContent=names[i]+' PDF 받기 · '+[9,9,11][i]+'쪽'
+ pdfLink.textContent=names[i]+' PDF 받기 · 11쪽'
  kind=i;press('types',i);selected=new Set(base[i]);focusItem=base[i][0]
  groupSystems()
  $('install-notes').open=false
@@ -504,11 +575,21 @@ function choose(i){
 }
 function compose(i){
  inquiry=i;press('inquiries',i)
- const questions=['[시스템 구축 문의]\n기관·업체명: \n돌봄유형 및 지역: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[대학 피지컬 AI 주거공간 설계 교육 문의]\n대학·학과명: \n수강 학년과 인원: \n희망 일정 및 실습 장소: \n4시간 실습 및 키트 관련 문의: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
+ const chosen=orderedSystems(kind).filter(n=>selected.has(n)).map(n=>modules[n][0]+(base[kind].includes(n)?'':'(추가)')).join(', ')
+ const questions=['[시스템 구축 문의]\n'+names[kind]+' · '+chosen+'\n기관·업체명: \n설치 지역: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[대학 피지컬 AI 주거공간 설계 교육 문의]\n대학·학과명: \n수강 학년과 인원: \n희망 일정 및 실습 장소: \n4시간 실습 및 키트 관련 문의: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
  $('message').value=edited[i]?drafts[i]:questions[i];$('feedback').textContent=edited[i]&&i===0?'기존에 작성한 문구를 유지했습니다.':''
 }
 $('message').oninput=()=>{drafts[inquiry]=$('message').value;edited[inquiry]=!!drafts[inquiry].trim();$('feedback').textContent=''}
-tabs('types',names,choose);tabs('inquiries',['시스템 구축','대학 교육','사업 협력'],compose);choose(0)
+tabs('types',names,choose);tabs('inquiries',['시스템 구축','대학 교육','사업 협력'],compose);const urlArgs=new URLSearchParams(location.search)
+choose(Math.max(0,careKeys.indexOf(urlArgs.get('care'))))
+function showLinkedSystem(){
+ const id=location.hash.match(/^#care-([0-5])$/)
+ if(!id)return
+ focusItem=Number(id[1]);draw()
+ requestAnimationFrame(()=>systemRows[focusItem].detail.scrollIntoView({block:'start'}))
+}
+showLinkedSystem()
+window.addEventListener('hashchange',showLinkedSystem)
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{choose(+b.dataset.kind);location.hash='systems';$('systems').scrollIntoView()})
 document.querySelectorAll('[data-inquiry]').forEach(b=>b.onclick=()=>compose(+b.dataset.inquiry))
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').value);$('feedback').textContent='복사했습니다. 인스타그램에서 @sotolab.iot에 메시지를 보내주세요.'}catch{$('message').select();$('feedback').textContent='선택된 내용을 복사해 주세요.'}}
