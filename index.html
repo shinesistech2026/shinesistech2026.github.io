@@ -186,6 +186,8 @@ section:not(.hero){padding:100px 0}h2{font-size:clamp(32px,3.3vw,51px);line-heig
 .shop-link:hover{text-decoration:underline;text-underline-offset:4px}
 footer .shop-link{color:#a3efd6}
 .footer-links{display:flex;align-items:center;gap:22px}
+footer .contact-email{display:block;width:fit-content;margin:8px 0;color:#a3efd6;overflow-wrap:anywhere}
+footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 #scene[src="bathroom.webp"]{object-position:65% top}
 @media(max-width:840px){.hero:has(#scene[src="bathroom.webp"]):after{background:linear-gradient(0deg,#071e25b5 0%,#071e258c 66%,#071e2510 100%)}}
 </style></head>
@@ -332,7 +334,9 @@ footer .shop-link{color:#a3efd6}
 <div class="tabs" id="inquiries" role="group" aria-label="문의 유형"></div>
 <textarea id="message" aria-label="수정할 수 있는 문의 문구" spellcheck="false"></textarea><p class="hint">작성한 내용은 자동 전송되지 않습니다. 입주자의 개인정보는 입력하지 마세요.</p>
 <div class="row"><button id="copy" class="btn secondary">문의 내용 복사</button><a class="btn" href="https://www.instagram.com/sotolab.iot/" target="_blank" rel="noopener">인스타그램 열기</a></div><p role="status" id="feedback"></p></div></section></main>
-<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong><p>AIoT 스마트홈·스마트돌봄 설계 및 시공　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><div class="footer-links"><a class="shop-link" href="https://shinesistech.com/" target="_blank" rel="noopener noreferrer" aria-label="쇼핑몰 (새 탭에서 열기)">쇼핑몰 <span aria-hidden="true">↗</span></a><a href="#home">맨 위로 ↑</a></div></div></footer>
+<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong>
+<a class="contact-email" href="mailto:shinesistech@naver.com">shinesistech@naver.com</a>
+<p>AIoT 스마트홈·스마트돌봄 설계 및 시공　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><div class="footer-links"><a class="shop-link" href="https://shinesistech.com/" target="_blank" rel="noopener noreferrer" aria-label="쇼핑몰 (새 탭에서 열기)">쇼핑몰 <span aria-hidden="true">↗</span></a><a href="#home">맨 위로 ↑</a></div></div></footer>
 <script>
 const $=id=>document.getElementById(id)
 const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
