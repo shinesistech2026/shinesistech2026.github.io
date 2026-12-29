@@ -189,8 +189,26 @@ footer .shop-link{color:#a3efd6}
 .footer-links{display:flex;align-items:center;gap:22px}
 footer .contact-email{display:block;width:fit-content;margin:8px 0;color:#a3efd6;overflow-wrap:anywhere}
 footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
-#scene[src="bathroom.webp"]{object-position:65% top}
-@media(max-width:840px){.hero:has(#scene[src="bathroom.webp"]):after{background:linear-gradient(0deg,#071e25b5 0%,#071e258c 66%,#071e2510 100%)}}
+
+.hero:has(#scene[src="t1-side.jpg"]){background:#193934}
+.hero img[src="t1-side.jpg"]{object-fit:contain;object-position:right center;background:#998274;width:51%;left:auto;right:0}
+.hero:has(#scene[src="t1-side.jpg"]):after{background:linear-gradient(90deg,#183832 0%,#183832 46%,transparent 51%),linear-gradient(0deg,#08161e55,transparent 23%)}
+.hero:has(#scene[src="t1-side.jpg"]) #lead{max-width:40vw}
+.fan-photos{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px}
+.fan-photos img{width:100%;height:auto;align-self:center;display:block;border-radius:10px}
+@media(max-width:1000px) and (min-width:841px){.hero:has(#scene[src="t1-side.jpg"]) h1{font-size:4.2vw}.hero:has(#scene[src="t1-side.jpg"]) .btn{padding:12px;gap:6px}}
+@media(max-width:840px){
+.hero img[src="t1-side.jpg"]{width:100%;height:35%;object-position:center;top:0}
+.hero:has(#scene[src="t1-side.jpg"]):after{background:linear-gradient(180deg,transparent 26%,#183832 35%)}
+.hero:has(#scene[src="t1-side.jpg"]) .wrap{justify-content:flex-start;padding-top:clamp(178px,25svh,231px)}
+
+.hero:has(#scene[src="t1-side.jpg"]) #lead{max-width:95%}
+.hero:has(#scene[src="t1-side.jpg"]) h1{font-size:clamp(26px,7vw,38px);margin:12px 0}
+.hero:has(#scene[src="t1-side.jpg"]) .row{margin-top:16px}
+.fan-photos{gap:7px}
+}
+@media(max-width:390px){.hero:has(#scene[src="t1-side.jpg"]) .btn{font-size:13px;gap:4px;padding:10px}}
+
 .system-details .shop-system{display:block;margin-top:14px;font-size:15px;line-height:1.65;color:#516464}
 .system-details .shop-system a{display:inline-block;color:#006457;font-weight:700;padding:6px 0;text-decoration:underline;text-underline-offset:4px;margin-right:14px}
 .system-details .shop-system a:hover{color:#103b38}
@@ -272,7 +290,7 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <path d="M39 10h132m137 0h150M211 380h60" stroke="#86bfae" stroke-width="8"/><path d="M212 378v-58a58 58 0 0 1 58 58" fill="none" stroke="#849490" stroke-width="2"/>
 </svg></div><p class="hint">초록색은 구성에 포함된 시스템입니다. 평면도는 설명용 예시입니다.</p><div id="shownSystem" aria-live="polite"><b></b><span></span><a></a></div></div>
 <div><h3 id="config" aria-live="polite"></h3><div id="options" class="system-list"></div><p class="hint">공통 제공 · 관리자 태블릿과 허브·네트워크 구성<br>센서 알림은 상황 확인을 돕는 보조 수단이며 응급 신고나 구조를 대신하지 않습니다.</p>
-<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a><a class="btn" id="carePDF" href="independent.pdf?v=5" download="샤인시스텍_장애돌봄.pdf" aria-describedby="pdfNote">장애돌봄 PDF 받기</a></div><p class="hint" id="pdfNote">브로셔 2쪽에서 기본 구성과 추가 가능한 시스템을 확인하세요. 브로셔는 유형별 안내 자료이며, 선택한 항목은 상담 초안에서 확인할 수 있습니다.</p></div></div>
+<div class="row"><a href="#contact" class="btn" data-inquiry="0">이 구성으로 상담하기</a><a class="btn" id="carePDF" href="independent.pdf?v=6" download="샤인시스텍_장애돌봄.pdf" aria-describedby="pdfNote">장애돌봄 PDF 받기</a></div><p class="hint" id="pdfNote">브로셔에서 기본 구성과 추가 가능한 시스템을 확인하세요. 브로셔는 유형별 안내 자료이며, 선택한 항목은 상담 초안에서 확인할 수 있습니다.</p></div></div>
 <h3 class="overview">시스템별 작동 방식과 생활 속 변화</h3>
 <div id="detail" class="system-details"></div>
 <details id="install-notes"><summary>기관·시공 담당자를 위한 설치 전 확인사항</summary><div id="notes"></div></details>
@@ -373,7 +391,7 @@ const $=id=>document.getElementById(id)
 const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
 ['day','리모컨으로 블라인드를 조작하는 거주자','장애돌봄 · 자립생활 지원','손이 닿는 자리에서<br>햇빛을 조절합니다.','침대와 휠체어에서 편하게 쓸 수 있도록<br> 스위치 위치와 조작 방식을 맞춥니다.','블라인드'],
 ['night','침실에서 욕실로 이어지는 은은한 조명','시니어돌봄 · 야간 이동 지원','한밤중에도 발걸음에<br>맞춰 길을 밝힙니다.','침대에서 욕실까지 이동하는 속도에 맞춰<br> 불이 켜지는 밝기와 시간을 조정합니다.','야간조명'],
-['bathroom','조명과 천장 복합환풍기가 설치된 중간집 욕실 예시','중간집돌봄 · 퇴원 후 일상복귀','집으로 돌아가기 전,<br>일상을 다시 익힙니다.','욕실에 들어서면 조명이 켜지고,<br> 샤워 후에는 복합환풍기 T1이 습기를 빼줍니다.','욕실']]
+['t1-side.jpg','천장에 설치한 복합환풍기 T1의 조명과 열린 바람 날개','중간집돌봄 · 퇴원 후 일상복귀','집으로 돌아가기 전,<br>일상을 다시 익힙니다.','욕실에 들어서면 조명이 켜지고,<br> 샤워 후에는 복합환풍기 T1이 습기를 빼줍니다.','욕실']]
 function updateBackTop(){$('backTop').classList.toggle('visible',window.scrollY>window.innerHeight*.5)}
 window.addEventListener('scroll',updateBackTop,{passive:true})
 window.addEventListener('resize',updateBackTop)
@@ -391,7 +409,7 @@ function slide(n){
  scheduleSlide()
  current=(current+n+slides.length)%slides.length
  const [img,alt,topic,title,desc,caption]=slides[current]
- $('scene').src=img+'.webp';$('scene').alt=alt;$('topic').textContent=topic;$('headline').innerHTML=title;$('lead').innerHTML=desc;$('caption').textContent='공간 예시 · '+caption;$('count').textContent='0'+(current+1);$('tail').style.width=(current+1)*100/slides.length+'%'
+ $('scene').src=img.endsWith('.jpg')?img:img+'.webp';$('scene').alt=alt;$('topic').textContent=topic;$('headline').innerHTML=title;$('lead').innerHTML=desc;$('caption').textContent='공간 예시 · '+caption;$('count').textContent='0'+(current+1);$('tail').style.width=(current+1)*100/slides.length+'%'
 }
 $('next').onclick=()=>slide(1);$('prev').onclick=()=>slide(-1)
 const hero=$('scene').closest('.hero'), motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -420,7 +438,7 @@ hero.addEventListener('touchend',e=>{
 },{passive:true})
 hero.addEventListener('touchcancel',()=>{startTouch=null})
 setPaused(paused)
-window.addEventListener('load',()=>slides.slice(1).forEach(([name])=>{new Image().src=name+'.webp'}))
+window.addEventListener('load',()=>slides.slice(1).forEach(([name])=>{new Image().src=name.endsWith('.jpg')?name:name+'.webp'}))
 function menu(open){$('nav').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);$('menu').setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');$('menu').textContent=open?'×':'☰'}
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 document.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)))
@@ -497,7 +515,7 @@ const coords=[[48,89],[21,23],[39,52],[72,30],[78,69],[18,69]]
 const modules=systemGuide.map(([title,,scene,note],j)=>[title,...coords[j],scene,note])
 const careKeys=['independent','senior','transition']
 const orderedSystems=i=>base[i].concat(modules.map((_,j)=>j).filter(j=>!base[i].includes(j)))
-const pdfPath=i=>careKeys[i]+'.pdf?v=5'
+const pdfPath=i=>careKeys[i]+'.pdf?v=6'
 const names=['장애돌봄','시니어돌봄','중간집돌봄'],base=[[0,1,2,5],[0,2,4,5],[0,1,2,3,4,5]]
 let kind=0,selected,focusItem=0,inquiry=0,drafts=['','',''],edited=[false,false,false]
 function tabs(id,labels,fn){labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(i);$(id).append(b)})}
@@ -518,6 +536,7 @@ const systemRows=modules.map(([name,,,how,why],j)=>{
  detail.id='care-'+j
  detail.innerHTML='<h4><span class="num"></span>'+name+'<small></small></h4><div><strong></strong><p><b>'+(j===0?'방문자 확인과 직접 제어':'자동화 시나리오')+'</b>'+how+'</p><p><b>주요 장치</b>'+devices[j]+'</p><p class="scope">'+why+'</p><div class="shop-system"><a class="page-link" target="_blank" rel="noopener"></a><a href="https://shinesistech.com/product/detail.html?product_no='+mallIds[j]+'" target="_blank" rel="noopener noreferrer">샤인몰 '+name+' 보기 ↗</a></div></div>'
  if(j===5){
+  detail.querySelector('strong').insertAdjacentHTML('afterend','<div class="fan-photos"><img loading="lazy" src="t1-front.jpg" width="1280" height="646" alt="복합환풍기 T1의 전면 흡입구와 조명 패널"><img loading="lazy" src="t1-side.jpg" width="1216" height="612" alt="바람 날개가 열린 복합환풍기 T1의 측면"></div>')
   detail.querySelector('.shop-system a:last-child').textContent='샤인몰 조명 패키지 보기 (T1 미포함) ↗'
   detail.querySelector('p b').textContent='자동화 시나리오 예시'
  }
@@ -547,8 +566,8 @@ function draw(){
   detail.querySelector('.num').textContent='0'+(index+1)
   const page=detail.querySelector('.page-link')
   page.href=pdfPath(kind)+'#page='+(4+index)
-  page.textContent='브로셔 '+(4+index)+'쪽 보기 ↗'
-  page.setAttribute('aria-label',names[kind]+' '+modules[i][0]+' 브로셔 '+(4+index)+'쪽 보기 (새 탭)')
+  page.textContent='브로셔 보기 ↗'
+  page.setAttribute('aria-label',names[kind]+' '+modules[i][0]+' 브로셔 보기 (새 탭)')
   row.classList.toggle('current',active);detail.classList.toggle('current',active)
   row.querySelector('button').setAttribute('aria-pressed',active)
   row.querySelector('b').hidden=!fixed
@@ -557,7 +576,7 @@ function draw(){
   detail.querySelector('small').textContent=fixed?'기본 구성':included?'추가 선택됨':'추가 가능'
  })
  $('config').textContent=names[kind]+' · '+selected.size+'개 시스템'
- $('pdfNote').textContent='브로셔 2쪽에서 '+(base[kind].length===6?'기본 시스템 6종을 확인하세요.':'기본 4종과 추가 가능한 2종을 확인하세요. 선택한 항목은 상담 초안에 반영됩니다.')
+ $('pdfNote').textContent='브로셔에서 '+(base[kind].length===6?'기본 시스템 6종을 확인하세요.':'기본 4종과 추가 가능한 2종을 확인하세요. 선택한 항목은 상담 초안에 반영됩니다.')
  const pos=orderedSystems(kind).indexOf(focusItem)
  const summary=$('shownSystem')
  summary.querySelector('b').textContent='0'+(pos+1)+'　'+modules[focusItem][0]+' · '+systemRows[focusItem].detail.querySelector('small').textContent
@@ -571,7 +590,7 @@ function choose(i){
  const pdfLink=$('carePDF')
  pdfLink.href=pdfPath(i)
  pdfLink.download='샤인시스텍_'+names[i]+'_AIoT_스마트홈.pdf'
- pdfLink.textContent=names[i]+' PDF 받기 · 11쪽'
+ pdfLink.textContent=names[i]+' PDF 받기'
  kind=i;press('types',i);selected=new Set(base[i]);focusItem=base[i][0]
  groupSystems()
  $('install-notes').open=false
