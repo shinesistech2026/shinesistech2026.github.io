@@ -494,9 +494,9 @@ function draw(){
 }
 function choose(i){
  const pdfLink=$('carePDF')
- pdfLink.href=['independent.pdf','senior.pdf','transition.pdf'][i]
+ pdfLink.href=['independent.pdf?v=2','senior.pdf?v=2','transition.pdf?v=2'][i]
  pdfLink.download='샤인시스텍_'+names[i]+'_AIoT_스마트홈.pdf'
- pdfLink.textContent=names[i]+' PDF 받기 · '+[4,4,5][i]+'쪽'
+ pdfLink.textContent=names[i]+' PDF 받기 · '+[7,7,9][i]+'쪽'
  kind=i;press('types',i);selected=new Set(base[i]);focusItem=base[i][0]
  groupSystems()
  $('install-notes').open=false
