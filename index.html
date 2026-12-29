@@ -417,8 +417,12 @@ function choose(i){
 }
 function compose(i){
  inquiry=i;press('inquiries',i)
- const scope=names[kind]+' / '+[...selected].map(j=>modules[j][0]).join(', ')
- const questions=['[시스템 구축 문의] '+scope+'\n기관·업체명: \n지역 및 공간 수: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[대학 피지컬 AI 주거공간 설계 교육 문의]\n대학·학과명: \n수강 학년과 인원: \n희망 일정 및 실습 장소: \n4시간 실습 및 키트 관련 문의: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
+ const scope=['장애인돌봄','시니어돌봄','중간집돌봄'].map((name,index)=>{
+  const systems=index===kind?[...selected]:base[index]
+  return (index===kind?'☑ ':'☐ ')+name+' ('+systems.map(j=>modules[j][0]).join(', ')+')'
+ }).join('\n')
+ const questions=['[시스템 구축 문의]\n'+scope+'\n\n기관·업체명: \n지역 및 공간 수: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[대학 피지컬 AI 주거공간 설계 교육 문의]\n대학·학과명: \n수강 학년과 인원: \n희망 일정 및 실습 장소: \n4시간 실습 및 키트 관련 문의: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
+ $('message').style.minHeight=i===0?'calc(15em + 42px)':''
  $('message').value=edited[i]?drafts[i]:questions[i];$('feedback').textContent=edited[i]&&i===0?'기존에 작성한 문구를 유지했습니다. 선택한 구성을 확인해 주세요.':''
 }
 $('message').oninput=()=>{drafts[inquiry]=$('message').value;edited[inquiry]=!!drafts[inquiry].trim();$('feedback').textContent=''}
