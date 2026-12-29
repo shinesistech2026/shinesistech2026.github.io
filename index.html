@@ -193,6 +193,15 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 .system-details .shop-system{display:block;margin-top:14px;font-size:15px;line-height:1.65;color:#516464}
 .system-details .shop-system a{display:inline-block;color:#006457;font-weight:700;padding:6px 0;text-decoration:underline;text-underline-offset:4px;margin-right:14px}
 .system-details .shop-system a:hover{color:#103b38}
+@media(max-width:480px){.bar .track{flex:1;min-width:0;max-width:50px}.bar small{margin-left:auto}.bar button{flex:none}}
+@media(max-width:370px){.bar small{display:none}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .45s ease}}
+#backTop{position:fixed;z-index:20;right:clamp(16px,3vw,36px);bottom:calc(22px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff66;border-radius:50%;background:#093e36;color:white;box-shadow:0 4px 16px #08252038;opacity:0;visibility:hidden;transform:translateY(8px)}
+#backTop.visible{opacity:1;visibility:visible;transform:none}
+#backTop:hover{background:#126455}
+#backTop:focus-visible{outline:3px solid #54d6ae;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#backTop{transition:opacity .2s,transform .2s,visibility .2s}}
+@media(max-width:840px){footer{padding-bottom:88px}}
 </style></head>
 <body id="home">
 <header><div class="wrap">
@@ -204,11 +213,11 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <section class="hero">
 <img id="scene" src="home.webp" alt="창가 블라인드와 벽면 관리 태블릿이 있는 거실 예시" fetchpriority="high">
 <div class="wrap">
-<div aria-live="polite"><div class="eyebrow" id="topic">지역사회 통합돌봄 · 자립생활 지원</div>
+<div><div class="eyebrow" id="topic">지역사회 통합돌봄 · 자립생활 지원</div>
 <h1 id="headline">살던 집에서 더 오래,<br>내 일상은 내 손으로.</h1>
 <p id="lead">현관 잠금을 직접 풀고, 밤에도 편하게 욕실을 오갈 수 있습니다.<br> 복지관·지자체와 함께 퇴원 후 일상복귀와 재가생활을 돕는<br> AIoT 스마트홈을 설계하고 시공합니다.</p></div>
 <div class="row"><a class="btn" href="#systems">돌봄 유형별 구성 보기</a><a class="btn line" href="#business">사업분야 보기</a></div>
-<div class="bar"><button id="prev" aria-label="이전 공간"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button id="next" aria-label="다음 공간"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><b id="count">01</b><div class="track"><i id="tail" style="width:25%"></i></div>04<small id="caption">공간 예시 · 거실</small></div>
+<div class="bar"><button id="prev" aria-label="이전 공간"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button id="next" aria-label="다음 공간"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><button id="playback" aria-label="자동 재생 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" stroke-width="3" d="M8 5V19M16 5V19"/></svg></button><b id="count">01</b><div class="track"><i id="tail" style="width:25%"></i></div>04<small id="caption">공간 예시 · 거실</small></div>
 </div></section>
 <section id="business"><div class="wrap"><div class="eyebrow">사업분야</div><h2>어떤 공간을 준비하고 계신가요?</h2>
 <p>거주자가 직접 하고 싶은 일과 도움이 필요한 순간에 따라 세 가지 돌봄 구성을 제안합니다.</p>
@@ -337,22 +346,63 @@ footer .contact-email:hover{text-decoration:underline;text-underline-offset:4px}
 <div class="tabs" id="inquiries" role="group" aria-label="문의 유형"></div>
 <textarea id="message" aria-label="수정할 수 있는 문의 문구" spellcheck="false"></textarea><p class="hint">작성한 내용은 자동 전송되지 않습니다. 입주자의 개인정보는 입력하지 마세요.</p>
 <div class="row"><button id="copy" class="btn secondary">문의 내용 복사</button><a class="btn" href="https://www.instagram.com/sotolab.iot/" target="_blank" rel="noopener">인스타그램 열기</a></div><p role="status" id="feedback"></p></div></section></main>
-<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong>
+<footer><div class="wrap between"><div><strong>SHINESISTECH　샤인시스텍</strong><p style="font-size:18px;font-weight:600;color:#fff">일상에 IoT를 더하다</p>
 <a class="contact-email" href="mailto:shinesistech@naver.com">shinesistech@naver.com</a>
-<p>AIoT 스마트홈·스마트돌봄 설계 및 시공　|　공간 이미지는 AI로 제작한 예시입니다.</p></div><div class="footer-links"><a class="shop-link" href="https://shinesistech.com/" target="_blank" rel="noopener noreferrer" aria-label="쇼핑몰 (새 탭에서 열기)">쇼핑몰 <span aria-hidden="true">↗</span></a><a href="#home">맨 위로 ↑</a></div></div></footer>
+<p>AIoT 스마트홈·스마트돌봄 설계 및 시공</p></div><div class="footer-links"><a class="shop-link" href="https://shinesistech.com/" target="_blank" rel="noopener noreferrer" aria-label="쇼핑몰 (새 탭에서 열기)">쇼핑몰 <span aria-hidden="true">↗</span></a></div></div></footer>
+<a id="backTop" href="#home" aria-label="맨 위로" title="맨 위로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg></a>
 <script>
 const $=id=>document.getElementById(id)
 const slides=[['home',$('scene').alt,$('topic').textContent,$('headline').innerHTML,$('lead').innerHTML,'거실'],
-['bathroom','조명과 천장 환풍기가 설치된 욕실 예시','욕실 시스템 · 자동 조명과 습기 제거','조명은 자동으로,<br>습기는 환풍기로.','욕실에 들어서면 조명이 켜지고,<br> 샤워로 습도가 높아지면 환풍기가 자동으로 습기를 빼줍니다.','욕실'],
 ['day','리모컨으로 블라인드를 조작하는 거주자','장애돌봄 · 자립생활 지원','손이 닿는 자리에서<br>햇빛을 조절합니다.','침대와 휠체어에서 편하게 쓸 수 있도록<br> 스위치 위치와 조작 방식을 맞춥니다.','블라인드'],
-['night','침실에서 욕실로 이어지는 은은한 조명','시니어돌봄 · 야간 이동 지원','한밤중에도 발걸음에<br>맞춰 길을 밝힙니다.','침대에서 욕실까지 이동하는 속도에 맞춰<br> 불이 켜지는 밝기와 시간을 조정합니다.','야간조명']]
+['night','침실에서 욕실로 이어지는 은은한 조명','시니어돌봄 · 야간 이동 지원','한밤중에도 발걸음에<br>맞춰 길을 밝힙니다.','침대에서 욕실까지 이동하는 속도에 맞춰<br> 불이 켜지는 밝기와 시간을 조정합니다.','야간조명'],
+['bathroom','조명과 천장 환풍기가 설치된 중간집 욕실 예시','중간집돌봄 · 퇴원 후 일상복귀','집으로 돌아가기 전,<br>일상을 다시 익힙니다.','욕실에 들어서면 조명이 켜지고,<br> 샤워 후에는 환풍기가 자동으로 습기를 빼줍니다.','욕실']]
+function updateBackTop(){$('backTop').classList.toggle('visible',window.scrollY>window.innerHeight*.5)}
+window.addEventListener('scroll',updateBackTop,{passive:true})
+window.addEventListener('resize',updateBackTop)
+updateBackTop()
 let current=0
 function slide(n){
+ const scene=$('scene')
+ if(!motion.matches&&scene.animate){
+  const old=scene.cloneNode(false)
+  old.removeAttribute('id');old.setAttribute('aria-hidden','true');scene.before(old)
+  const x=n>0?'100%':'-100%'
+  old.animate([{transform:'translateX(0)'},{transform:'translateX('+(n>0?'-100%':'100%')+')'}],{duration:450,easing:'ease-in-out'}).onfinish=()=>old.remove()
+  scene.animate([{transform:'translateX('+x+')'},{transform:'translateX(0)'}],{duration:450,easing:'ease-in-out'})
+ }
+ scheduleSlide()
  current=(current+n+slides.length)%slides.length
  const [img,alt,topic,title,desc,caption]=slides[current]
  $('scene').src=img+'.webp';$('scene').alt=alt;$('topic').textContent=topic;$('headline').innerHTML=title;$('lead').innerHTML=desc;$('caption').textContent='공간 예시 · '+caption;$('count').textContent='0'+(current+1);$('tail').style.width=(current+1)*100/slides.length+'%'
 }
 $('next').onclick=()=>slide(1);$('prev').onclick=()=>slide(-1)
+const hero=$('scene').closest('.hero'), motion=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=motion.matches, timer, startTouch
+function scheduleSlide(){
+ clearTimeout(timer)
+ if(!paused&&!document.hidden) timer=setTimeout(()=>slide(1),6000)
+}
+function setPaused(value){
+ paused=value
+ $('playback').setAttribute('aria-label',paused?'자동 재생 시작':'자동 재생 일시정지')
+ $('playIcon').setAttribute('d',paused?'M7 5L18 12L7 19Z':'M8 5V19M16 5V19')
+ scheduleSlide()
+}
+$('playback').onclick=()=>setPaused(!paused)
+document.addEventListener('visibilitychange',scheduleSlide)
+motion.addEventListener('change',e=>setPaused(e.matches))
+hero.addEventListener('touchstart',e=>{
+ startTouch=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null
+},{passive:true})
+hero.addEventListener('touchend',e=>{
+ if(!startTouch)return
+ const t=e.changedTouches[0],dx=t.clientX-startTouch.clientX,dy=t.clientY-startTouch.clientY
+ startTouch=null
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)slide(dx<0?1:-1)
+},{passive:true})
+hero.addEventListener('touchcancel',()=>{startTouch=null})
+setPaused(paused)
+window.addEventListener('load',()=>slides.slice(1).forEach(([name])=>{new Image().src=name+'.webp'}))
 function menu(open){$('nav').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);$('menu').setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');$('menu').textContent=open?'×':'☰'}
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
 document.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)))
@@ -446,13 +496,8 @@ function choose(i){
 }
 function compose(i){
  inquiry=i;press('inquiries',i)
- const scope=['장애인돌봄','시니어돌봄','중간집돌봄'].map((name,index)=>{
-  const systems=index===kind?[...selected]:base[index]
-  return (index===kind?'☑ ':'☐ ')+name+' ('+systems.map(j=>modules[j][0]).join(', ')+')'
- }).join('\n')
- const questions=['[시스템 구축 문의]\n'+scope+'\n\n기관·업체명: \n지역 및 공간 수: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[대학 피지컬 AI 주거공간 설계 교육 문의]\n대학·학과명: \n수강 학년과 인원: \n희망 일정 및 실습 장소: \n4시간 실습 및 키트 관련 문의: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
- $('message').style.minHeight=i===0?'calc(15em + 42px)':''
- $('message').value=edited[i]?drafts[i]:questions[i];$('feedback').textContent=edited[i]&&i===0?'기존에 작성한 문구를 유지했습니다. 선택한 구성을 확인해 주세요.':''
+ const questions=['[시스템 구축 문의]\n기관·업체명: \n돌봄유형 및 지역: \n신축·리모델링·기존 공간: \n희망 일정과 문의 사항: ','[대학 피지컬 AI 주거공간 설계 교육 문의]\n대학·학과명: \n수강 학년과 인원: \n희망 일정 및 실습 장소: \n4시간 실습 및 키트 관련 문의: ','[사업 협력 문의]\n업체명: \n프로젝트 지역과 공간 유형: \n협업이 필요한 공정: \n희망 일정: ']
+ $('message').value=edited[i]?drafts[i]:questions[i];$('feedback').textContent=edited[i]&&i===0?'기존에 작성한 문구를 유지했습니다.':''
 }
 $('message').oninput=()=>{drafts[inquiry]=$('message').value;edited[inquiry]=!!drafts[inquiry].trim();$('feedback').textContent=''}
 tabs('types',names,choose);tabs('inquiries',['시스템 구축','대학 교육','사업 협력'],compose);choose(0)
